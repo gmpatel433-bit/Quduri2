@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mukhtasar al-Quduri — TheSunniWay AS4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.29.0/feather.min.js"></script>
+<style>
+:root {
+  --bg: #0f1923;
+  --bg2: #152030;
+  --bg3: #1c2d40;
+  --bg4: #243650;
+  --glass: rgba(255,255,255,0.07);
+  --glass2: rgba(255,255,255,0.12);
+  --glass-border: rgba(255,255,255,0.14);
+  --blue: #a8d8ea;
+  --blue2: #7ec8e3;
+  --blue3: #5aafcf;
+  --green: #8dc63f;
+  --yellow: #f5c518;
+  --red: #e07070;
+  --text: #ffffff;
+  --text2: rgba(255,255,255,0.65);
+  --text3: rgba(255,255,255,0.35);
+  --border: rgba(255,255,255,0.1);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --bottom-nav-h: 72px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { height:100%; overflow:hidden; background:var(--bg); color:var(--text); font-family:'Alegreya',serif; }
+
+/* ── BACKGROUND ── */
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(90,175,207,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(141,198,63,0.10) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 80% at 50% 50%, rgba(15,25,35,1) 40%, #0a1520 100%);
+  pointer-events:none;
+}
+
+/* ── SPLASH ── */
+#splash {
+  position:fixed; inset:0; z-index:9999;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background: radial-gradient(ellipse 120% 100% at 50% 0%, rgba(90,175,207,0.25) 0%, transparent 60%),
+              radial-gradient(ellipse 100% 100% at 50% 100%, rgba(141,198,63,0.12) 0%, transparent 50%),
+              #0f1923;
+  gap:16px;
+}
+#splash.out { animation: splashOut 0.6s ease forwards; }
+@keyframes splashOut { to { opacity:0; transform:scale(1.04); pointer-events:none; } }
+
+.sp-logo {
+  font-family:'Montserrat',sans-serif; font-weight:700; font-size:88px; letter-spacing:-2px;
+  background: linear-gradient(135deg, var(--blue2) 0%, var(--blue) 40%, var(--green) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  filter: drop-shadow(0 0 48px rgba(126,200,227,0.5));
+  animation: logoPulse 3s ease-in-out infinite, dropIn 0.9s cubic-bezier(0.22,1,0.36,1) 0.2s both;
+}
+@keyframes logoPulse { 0%,100%{filter:drop-shadow(0 0 32px rgba(126,200,227,0.4))} 50%{filter:drop-shadow(0 0 64px rgba(126,200,227,0.7))} }
+@keyframes dropIn { from{opacity:0;transform:translateY(-30px)} to{opacity:1;transform:translateY(0)} }
+
+.sp-title { font-family:'Montserrat',sans-serif; font-weight:600; font-size:18px; color:var(--blue); text-align:center; letter-spacing:0.04em; animation: fadeUp 0.8s ease 0.6s both; }
+.sp-sub   { font-family:'Alegreya',serif; font-size:16px; color:var(--text2); text-align:center; max-width:340px; line-height:1.6; animation: fadeUp 0.8s ease 0.8s both; }
+.sp-pill  { background:rgba(168,216,234,0.12); border:1px solid rgba(168,216,234,0.3); border-radius:100px; padding:6px 20px; font-family:'Montserrat',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.14em; color:var(--blue); animation: fadeUp 0.8s ease 1.0s both; }
+.sp-line  { width:160px; height:1px; background:linear-gradient(90deg,transparent,var(--blue3),transparent); animation: fadeUp 0.8s ease 1.1s both; }
+.sp-tsw   { font-family:'Montserrat',sans-serif; font-weight:600; font-size:14px; color:var(--green); letter-spacing:0.06em; animation: fadeUp 0.8s ease 1.2s both; }
+.sp-dev   { font-family:'Alegreya',serif; font-size:13px; color:var(--text3); animation: fadeUp 0.8s ease 1.3s both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── NAME MODAL ── */
+#name-modal {
+  position:fixed; inset:0; z-index:8888;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(0,0,0,0.7); backdrop-filter:blur(20px);
+}
+.nm-card {
+  background: var(--glass); backdrop-filter:blur(40px);
+  border:1px solid var(--glass-border); border-radius:24px;
+  padding:40px 36px; width:min(420px,92vw); text-align:center;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+  animation: cardIn 0.5s cubic-bezier(0.22,1,0.36,1);
+}
+@keyframes cardIn { from{opacity:0;transform:translateY(30px)scale(0.96)} to{opacity:1;transform:translateY(0)scale(1)} }
+.nm-card h2 { font-family:'Montserrat',sans-serif; font-weight:600; font-size:22px; color:var(--blue); margin-bottom:8px; }
+.nm-card p  { font-family:'Alegreya',serif; font-size:16px; color:var(--text2); margin-bottom:24px; }
+.nm-input {
+  width:100%; padding:14px 18px; background:rgba(255,255,255,0.06); border:1px solid var(--glass-border);
+  border-radius:12px; color:#fff; font-family:'Alegreya',serif; font-size:18px; outline:none;
+  transition:border-color 0.2s, background 0.2s;
+}
+.nm-input:focus { border-color:var(--blue3); background:rgba(255,255,255,0.1); }
+.nm-input::placeholder { color:var(--text3); }
+.btn-glass {
+  width:100%; margin-top:14px; padding:14px; border:none; border-radius:12px;
+  background: linear-gradient(135deg, rgba(126,200,227,0.3), rgba(90,175,207,0.2));
+  border:1px solid rgba(168,216,234,0.3);
+  color:#fff; font-family:'Montserrat',sans-serif; font-weight:600; font-size:15px;
+  cursor:pointer; letter-spacing:0.04em;
+  transition:all 0.2s; backdrop-filter:blur(8px);
+}
+.btn-glass:hover { background:linear-gradient(135deg,rgba(126,200,227,0.45),rgba(90,175,207,0.35)); transform:translateY(-1px); }
+.btn-glass:active { transform:scale(0.98); }
+
+/* ── APP SHELL ── */
+#app { position:relative; z-index:1; height:100vh; display:flex; flex-direction:column; overflow:hidden; }
+
+/* ── HEADER ── */
+#header {
+  flex-shrink:0; padding:14px 20px 10px;
+  padding-top:calc(14px + env(safe-area-inset-top, 0px));
+  display:flex; align-items:center; justify-content:space-between;
+}
+.hdr-brand { display:flex; align-items:center; gap:8px; }
+.hdr-tsw { font-family:'Montserrat',sans-serif; font-weight:700; font-size:13px; color:var(--green); letter-spacing:0.06em; }
+.hdr-sep { color:rgba(255,255,255,0.2); font-size:14px; }
+.hdr-as4 { font-family:'Montserrat',sans-serif; font-weight:700; font-size:15px; color:var(--blue); }
+.hdr-user {
+  background:var(--glass); border:1px solid var(--glass-border); border-radius:100px;
+  padding:5px 14px; font-family:'Alegreya',serif; font-size:14px; color:var(--text2);
+  backdrop-filter:blur(8px);
+}
+.hdr-user span { color:var(--blue); font-weight:500; }
+
+/* ── CONTENT AREA ── */
+#content {
+  flex:1; overflow-y:auto; overflow-x:hidden;
+  padding:0 0 calc(var(--bottom-nav-h) + var(--safe-bottom) + 8px);
+  scroll-behavior:smooth;
+}
+#content::-webkit-scrollbar { display:none; }
+
+.page { display:none; animation:pageIn 0.28s cubic-bezier(0.22,1,0.36,1); }
+.page.active { display:block; }
+.page.slide-left { animation:pageInLeft 0.28s cubic-bezier(0.22,1,0.36,1); }
+@keyframes pageIn     { from{opacity:0;transform:translateX(22px)}  to{opacity:1;transform:translateX(0)} }
+@keyframes pageInLeft { from{opacity:0;transform:translateX(-22px)} to{opacity:1;transform:translateX(0)} }
+
+/* ── BOTTOM NAV ── */
+#bottom-nav {
+  position:fixed; bottom:0; left:0; right:0; z-index:100;
+  height:calc(var(--bottom-nav-h) + var(--safe-bottom));
+  padding-bottom:var(--safe-bottom);
+  background: rgba(15,25,35,0.85);
+  backdrop-filter: blur(32px) saturate(1.5);
+  border-top:1px solid var(--glass-border);
+  display:flex; align-items:stretch;
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.3);
+}
+/* Liquid glass shimmer on nav */
+#bottom-nav::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+  pointer-events:none;
+}
+.nav-btn {
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:4px; border:none; background:transparent; cursor:pointer;
+  color:var(--text3); transition:all 0.22s cubic-bezier(0.22,1,0.36,1);
+  position:relative; padding-top:8px; padding-left:2px; padding-right:2px;
+}
+.nav-btn svg { width:22px; height:22px; stroke-width:1.8; transition:all 0.22s; }
+.nav-btn span { font-family:'Montserrat',sans-serif; font-size:8.5px; font-weight:500; letter-spacing:0.03em; transition:all 0.22s; }
+.nav-btn.active { color:var(--blue); }
+.nav-btn.active svg { stroke-width:2.2; filter:drop-shadow(0 0 8px rgba(168,216,234,0.6)); }
+.nav-btn::after {
+  content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
+  width:0; height:2px; background:var(--blue); border-radius:0 0 2px 2px;
+  transition:width 0.25s cubic-bezier(0.22,1,0.36,1);
+}
+.nav-btn.active::after { width:28px; }
+
+/* ── GLASS CARD ── */
+.glass-card {
+  background:var(--glass); backdrop-filter:blur(20px);
+  border:1px solid var(--glass-border); border-radius:var(--radius);
+  transition:all 0.22s cubic-bezier(0.22,1,0.36,1);
+  position:relative; overflow:hidden;
+}
+.glass-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);
+  pointer-events:none;
+}
+.glass-card:active { transform:scale(0.98); opacity:0.85; }
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-family:'Montserrat',sans-serif; font-weight:600; font-size:11px;
+  letter-spacing:0.14em; color:var(--text3); text-transform:uppercase;
+  padding:0 20px; margin-bottom:10px;
+}
+
+/* ══════════════════════════════════════════
+   HOME PAGE
+═══════════════════════════════════════════ */
+.home-hero {
+  padding:24px 20px 20px;
+  background:linear-gradient(180deg, rgba(90,175,207,0.08) 0%, transparent 100%);
+  border-bottom:1px solid var(--border);
+  margin-bottom:20px;
+}
+.home-hero-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.home-greeting { font-family:'Montserrat',sans-serif; font-weight:600; font-size:22px; color:var(--blue); }
+.home-greeting-sub { font-family:'Alegreya',serif; font-size:15px; color:var(--text2); margin-top:2px; }
+
+/* Overall progress ring */
+.progress-ring-wrap {
+  display:flex; flex-direction:column; align-items:center;
+  position:relative; width:72px; height:72px; flex-shrink:0;
+}
+.progress-ring-wrap svg { width:72px; height:72px; transform:rotate(-90deg); }
+.progress-ring-center {
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+}
+.ring-pct { font-family:'Montserrat',sans-serif; font-weight:700; font-size:15px; color:var(--blue); }
+.ring-label { font-family:'Montserrat',sans-serif; font-size:8px; font-weight:500; color:var(--text3); letter-spacing:0.05em; margin-top:1px; }
+
+/* Stats row */
+.stats-row { display:flex; gap:10px; }
+.stat-pill {
+  flex:1; background:var(--glass); border:1px solid var(--glass-border); border-radius:14px;
+  padding:12px 14px; backdrop-filter:blur(12px);
+}
+.stat-pill-val { font-family:'Montserrat',sans-serif; font-weight:700; font-size:20px; color:var(--blue); }
+.stat-pill-sub { font-family:'Alegreya',serif; font-size:13px; color:var(--text2); margin-top:2px; }
+
+/* Topic progress list */
+.topic-progress-list { padding:0 20px; display:flex; flex-direction:column; gap:10px; }
+.topic-prog-item {
+  display:flex; align-items:center; gap:14px; padding:14px 16px;
+  cursor:pointer;
+}
+.topic-prog-item:active { transform:scale(0.98); }
+.tpi-icon {
+  width:40px; height:40px; border-radius:12px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--glass2); border:1px solid var(--glass-border);
+}
+.tpi-icon svg { width:18px; height:18px; stroke-width:1.8; }
+.tpi-body { flex:1; min-width:0; }
+.tpi-title { font-family:'Montserrat',sans-serif; font-weight:600; font-size:14px; color:var(--blue); margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tpi-bar { height:4px; background:rgba(255,255,255,0.1); border-radius:2px; overflow:hidden; }
+.tpi-bar-fill { height:100%; border-radius:2px; background:linear-gradient(90deg,var(--blue3),var(--blue)); transition:width 0.8s cubic-bezier(0.22,1,0.36,1); }
+.tpi-bar-fill.good { background:linear-gradient(90deg,var(--green),#b5e06d); }
+.tpi-bar-fill.warn { background:linear-gradient(90deg,var(--yellow),#fad85a); }
+.tpi-meta { font-family:'Alegreya',serif; font-size:13px; color:var(--text2); margin-top:4px; }
+.tpi-arrow { color:var(--text3); flex-shrink:0; }
+.tpi-arrow svg { width:16px; height:16px; }
+
+/* ══════════════════════════════════════════
+   STUDY & PRACTISE PAGE (TOPICS LIST)
+═══════════════════════════════════════════ */
+.sp-header { padding:24px 20px 16px; }
+.sp-header h1 { font-family:'Montserrat',sans-serif; font-weight:600; font-size:22px; color:var(--blue); }
+.sp-header p  { font-family:'Alegreya',serif; font-size:15px; color:var(--text2); margin-top:4px; }
+
+.topic-list { padding:0 20px; display:flex; flex-direction:column; gap:10px; padding-bottom:20px; }
+.topic-btn {
+  display:flex; align-items:center; gap:14px; padding:16px;
+  cursor:pointer;
+}
+.topic-btn:active { transform:scale(0.98); }
+.tb-accent { width:4px; height:44px; border-radius:2px; flex-shrink:0; }
+.tb-body { flex:1; min-width:0; }
+.tb-title { font-family:'Montserrat',sans-serif; font-weight:600; font-size:15px; color:var(--blue); }
+.tb-sub   { font-family:'Alegreya',serif; font-size:14px; color:var(--text2); margin-top:3px; }
+.tb-progress { margin-top:8px; height:3px; background:rgba(255,255,255,0.08); border-radius:2px; overflow:hidden; }
+.tb-progress-fill { height:100%; border-radius:2px; transition:width 0.8s cubic-bezier(0.22,1,0.36,1); }
+.tb-arrow svg { width:18px; height:18px; color:var(--text3); }
+
+/* ── TOPIC DETAIL PAGE ── */
+.td-header {
+  padding:20px 20px 16px; display:flex; align-items:center; gap:12px;
+  border-bottom:1px solid var(--border); margin-bottom:20px;
+}
+.td-back { background:var(--glass); border:1px solid var(--glass-border); border-radius:10px; padding:8px; cursor:pointer; color:var(--text2); transition:all 0.2s; }
+.td-back:active { transform:scale(0.92); }
+.td-back svg { width:18px; height:18px; display:block; }
+.td-title { font-family:'Montserrat',sans-serif; font-weight:600; font-size:18px; color:var(--blue); }
+
+.td-body { padding:0 20px 20px; display:flex; flex-direction:column; gap:14px; }
+.td-info-card {
+  padding:18px 20px;
+  background: linear-gradient(135deg, rgba(90,175,207,0.08), rgba(141,198,63,0.05));
+}
+.td-info-title { font-family:'Montserrat',sans-serif; font-weight:600; font-size:13px; color:var(--text3); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:12px; }
+.td-info-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.td-info-row:last-child { margin-bottom:0; }
+.td-info-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+.td-info-text { font-family:'Alegreya',serif; font-size:15px; color:var(--text); }
+
+.td-action-btn {
+  display:flex; align-items:center; gap:16px; padding:20px;
+  cursor:pointer; position:relative;
+}
+.td-action-btn:active { transform:scale(0.97); }
+.td-action-icon {
+  width:48px; height:48px; border-radius:14px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.td-action-icon svg { width:22px; height:22px; stroke-width:1.8; }
+.td-action-body { flex:1; }
+.td-action-title { font-family:'Montserrat',sans-serif; font-weight:600; font-size:16px; color:var(--text); }
+.td-action-sub   { font-family:'Alegreya',serif; font-size:14px; color:var(--text2); margin-top:3px; }
+.td-action-arrow svg { width:20px; height:20px; color:var(--text3); }
+
+/* ── STUDY READER ── */
+.reader-header {
+  padding:16px 20px; display:flex; align-items:center; gap:12px;
+  background:var(--glass); backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10;
+}
+.reader-back { background:var(--glass); border:1px solid var(--glass-border); border-radius:10px; padding:8px; cursor:pointer; color:var(--text2); }
+.reader-back svg { width:18px; height:18px; display:block; }
+.reader-title { font-family:'Montserrat',sans-serif; font-weight:600; font-size:16px; color:var(--blue); }
+
+.reader-body { padding:24px 20px 20px; }
+.reader-arabic { font-size:28px; color:rgba(168,216,234,0.5); direction:rtl; text-align:right; margin-bottom:20px; font-family:'Cardo',serif; font-style:italic; }
+.reader-text  { font-family:'Alegreya',serif; font-size:17px; line-height:1.9; color:#fff; white-space:pre-wrap; }
+
+/* ══════════════════════════════════════════
+   QUIZ PAGES
+═══════════════════════════════════════════ */
+.quiz-list { padding:0 20px; display:flex; flex-direction:column; gap:10px; }
+.quiz-section-title { font-family:'Montserrat',sans-serif; font-weight:600; font-size:13px; letter-spacing:0.12em; color:var(--text3); text-transform:uppercase; padding:16px 20px 8px; }
+
+.quiz-item {
+  display:flex; align-items:center; gap:14px; padding:16px;
+  cursor:pointer;
+}
+.quiz-item:active { transform:scale(0.98); }
+.qi-accent { width:4px; border-radius:2px; flex-shrink:0; align-self:stretch; min-height:44px; }
+.qi-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; background:var(--glass2); border:1px solid var(--glass-border); }
+.qi-icon svg { width:20px; height:20px; stroke-width:1.8; }
+.qi-body { flex:1; min-width:0; }
+.qi-title { font-family:'Montserrat',sans-serif; font-weight:600; font-size:14px; color:var(--blue); }
+.qi-meta  { font-family:'Alegreya',serif; font-size:14px; color:var(--text2); margin-top:3px; }
+.qi-badge { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.08em; padding:3px 9px; border-radius:100px; border:1px solid; }
+.qi-arrow svg { width:16px; height:16px; color:var(--text3); }
+
+/* ── ACTIVE QUIZ ── */
+.aq-header {
+  padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background:var(--glass); backdrop-filter:blur(20px); border-bottom:1px solid var(--border);
+  position:sticky; top:0; z-index:10;
+}
+.aq-title { font-family:'Montserrat',sans-serif; font-weight:600; font-size:14px; color:var(--blue); flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.aq-timer {
+  display:flex; align-items:center; gap:6px; font-family:'Montserrat',sans-serif; font-weight:600; font-size:14px; color:var(--yellow);
+  background:var(--glass); border:1px solid rgba(245,197,24,0.25); border-radius:10px; padding:6px 12px;
+  flex-shrink:0;
+}
+.aq-timer svg { width:14px; height:14px; }
+.aq-timer.warning { color:var(--red); border-color:rgba(224,112,112,0.3); animation:timerPulse 0.5s infinite alternate; }
+@keyframes timerPulse { from{background:var(--glass)} to{background:rgba(224,112,112,0.08)} }
+.aq-exit { background:transparent; border:none; color:var(--text3); cursor:pointer; padding:6px; border-radius:8px; flex-shrink:0; }
+.aq-exit svg { width:18px; height:18px; }
+
+.aq-progress { height:3px; background:rgba(255,255,255,0.08); }
+.aq-progress-fill { height:100%; background:linear-gradient(90deg,var(--blue3),var(--blue)); transition:width 0.4s ease; }
+
+.aq-body { padding:20px; }
+.aq-counter { font-family:'Montserrat',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.1em; color:var(--text3); text-align:center; margin-bottom:14px; }
+.aq-question {
+  background:var(--glass); border:1px solid var(--glass-border); border-radius:var(--radius);
+  padding:22px 20px; font-family:'Alegreya',serif; font-size:18px; line-height:1.7; color:#fff;
+  margin-bottom:16px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.aq-opts { display:flex; flex-direction:column; gap:9px; margin-bottom:16px; }
+.aq-opt {
+  display:flex; align-items:flex-start; gap:12px; padding:13px 16px;
+  background:var(--glass); border:1px solid var(--glass-border); border-radius:var(--radius-sm);
+  cursor:pointer; font-family:'Alegreya',serif; font-size:16px; color:#fff; line-height:1.5;
+  transition:all 0.18s; backdrop-filter:blur(8px);
+}
+.aq-opt:active:not(.disabled) { transform:scale(0.98); }
+.aq-opt:hover:not(.disabled) { border-color:rgba(168,216,234,0.4); background:rgba(168,216,234,0.08); }
+.aq-opt.correct { border-color:rgba(141,198,63,0.6); background:rgba(141,198,63,0.1); color:#b5e06d; }
+.aq-opt.wrong   { border-color:rgba(224,112,112,0.5); background:rgba(224,112,112,0.08); color:var(--red); }
+.aq-opt.disabled { pointer-events:none; }
+.aq-opt-letter {
+  width:26px; height:26px; border-radius:50%; border:1px solid rgba(255,255,255,0.15);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;
+  font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700;
+}
+.aq-explanation {
+  background:rgba(141,198,63,0.06); border:1px solid rgba(141,198,63,0.2); border-radius:var(--radius-sm);
+  padding:14px 16px; font-family:'Alegreya',serif; font-size:15px; color:rgba(255,255,255,0.75); line-height:1.6;
+  display:none; margin-bottom:16px;
+}
+.aq-explanation.show { display:block; }
+.aq-explanation strong { color:#b5e06d; }
+.aq-nav { display:flex; gap:10px; }
+.aq-btn {
+  padding:12px 20px; border-radius:12px; border:1px solid var(--glass-border); font-family:'Montserrat',sans-serif;
+  font-weight:600; font-size:13px; cursor:pointer; transition:all 0.18s; letter-spacing:0.04em;
+}
+.aq-btn-back { background:var(--glass); color:var(--text2); }
+.aq-btn-back:hover { border-color:rgba(168,216,234,0.3); color:var(--blue); }
+.aq-btn-next { flex:1; background:linear-gradient(135deg,rgba(90,175,207,0.4),rgba(126,200,227,0.25)); color:#fff; border-color:rgba(168,216,234,0.35); }
+.aq-btn-next:hover { background:linear-gradient(135deg,rgba(90,175,207,0.55),rgba(126,200,227,0.4)); }
+.aq-btn-next:disabled { opacity:0.35; cursor:not-allowed; }
+.aq-btn-next:active:not(:disabled) { transform:scale(0.98); }
+
+/* ── RESULTS ── */
+.results-wrap { padding:32px 20px; max-width:540px; margin:0 auto; text-align:center; }
+.results-ring-wrap { position:relative; width:140px; height:140px; margin:0 auto 24px; }
+.results-ring-wrap svg { width:140px; height:140px; transform:rotate(-90deg); }
+.results-ring-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.res-pct-big { font-family:'Montserrat',sans-serif; font-weight:700; font-size:32px; color:var(--blue); }
+.res-pct-sub { font-family:'Alegreya',serif; font-size:13px; color:var(--text3); }
+.res-title { font-family:'Montserrat',sans-serif; font-weight:600; font-size:22px; color:#fff; margin-bottom:6px; }
+.res-sub   { font-family:'Alegreya',serif; font-size:16px; color:var(--text2); margin-bottom:28px; }
+.res-stats { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:28px; }
+.res-stat  { background:var(--glass); border:1px solid var(--glass-border); border-radius:14px; padding:14px 20px; }
+.res-stat-val { font-family:'Montserrat',sans-serif; font-weight:700; font-size:20px; color:var(--blue); }
+.res-stat-lbl { font-family:'Alegreya',serif; font-size:13px; color:var(--text3); margin-top:2px; }
+.res-btns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+
+/* ══════════════════════════════════════════
+   FLASHCARDS
+═══════════════════════════════════════════ */
+.fc-header { padding:20px 20px 14px; }
+.fc-header h1 { font-family:'Montserrat',sans-serif; font-weight:600; font-size:22px; color:var(--blue); }
+.fc-topics { display:flex; flex-wrap:wrap; gap:7px; padding:0 20px 16px; }
+.fc-topic-btn {
+  padding:7px 15px; border-radius:100px; border:1px solid var(--glass-border);
+  background:var(--glass); color:var(--text2); font-family:'Montserrat',sans-serif; font-size:12px; font-weight:500;
+  cursor:pointer; transition:all 0.18s;
+}
+.fc-topic-btn:hover  { border-color:rgba(168,216,234,0.4); color:var(--blue); }
+.fc-topic-btn.active { background:rgba(168,216,234,0.15); border-color:rgba(168,216,234,0.5); color:var(--blue); }
+
+.fc-card-wrap { padding:0 20px 16px; perspective:1200px; height:240px; cursor:pointer; }
+.fc-card { width:100%; height:100%; transform-style:preserve-3d; transition:transform 0.55s cubic-bezier(0.22,1,0.36,1); position:relative; }
+.fc-card.flipped { transform:rotateY(180deg); }
+.fc-face {
+  position:absolute; inset:0; backface-visibility:hidden;
+  background:var(--glass); border:1px solid var(--glass-border); border-radius:var(--radius);
+  backdrop-filter:blur(20px);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px;
+  text-align:center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 8px 32px rgba(0,0,0,0.3);
+}
+.fc-back-face { transform:rotateY(180deg); border-color:rgba(168,216,234,0.25); }
+.fc-tag { position:absolute; top:14px; left:14px; font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.1em; padding:4px 10px; border-radius:100px; }
+.fc-arabic { font-family:'Cardo',serif; font-size:28px; color:rgba(168,216,234,0.6); direction:rtl; margin-bottom:10px; }
+.fc-q { font-family:'Alegreya',serif; font-size:18px; color:#fff; line-height:1.5; }
+.fc-a { font-family:'Alegreya',serif; font-size:16px; color:rgba(255,255,255,0.8); line-height:1.6; white-space:pre-wrap; }
+.fc-hint { font-family:'Montserrat',sans-serif; font-size:11px; color:var(--text3); margin-top:14px; letter-spacing:0.05em; }
+.fc-controls { display:flex; align-items:center; justify-content:center; gap:14px; padding:0 20px; }
+.fc-counter { font-family:'Montserrat',sans-serif; font-size:12px; color:var(--text3); font-weight:500; }
+.fc-nav-btn {
+  padding:10px 22px; border-radius:10px; border:1px solid var(--glass-border); background:var(--glass);
+  color:var(--text2); font-family:'Montserrat',sans-serif; font-size:12px; font-weight:600; cursor:pointer;
+  transition:all 0.18s; letter-spacing:0.04em;
+}
+.fc-nav-btn:hover { border-color:rgba(168,216,234,0.35); color:var(--blue); }
+
+/* ══════════════════════════════════════════
+   LEADERBOARD
+═══════════════════════════════════════════ */
+.lb-header { padding:24px 20px 14px; }
+.lb-header h1 { font-family:'Montserrat',sans-serif; font-weight:600; font-size:22px; color:var(--blue); }
+.lb-filter-wrap { padding:0 20px 16px; }
+.lb-select {
+  background:var(--glass); border:1px solid var(--glass-border); border-radius:10px;
+  padding:10px 14px; color:#fff; font-family:'Alegreya',serif; font-size:15px;
+  outline:none; width:100%; backdrop-filter:blur(8px);
+}
+.lb-select option { background:#1c2d40; }
+.lb-table-wrap { padding:0 20px; }
+.lb-row {
+  display:flex; align-items:center; gap:12px; padding:13px 16px;
+  border-radius:12px; margin-bottom:8px;
+  background:var(--glass); border:1px solid var(--glass-border);
+}
+.lb-rank { font-family:'Montserrat',sans-serif; font-weight:700; font-size:13px; width:32px; text-align:center; flex-shrink:0; }
+.lb-rank.r1 { color:var(--yellow); }
+.lb-rank.r2 { color:#b0bec5; }
+.lb-rank.r3 { color:#cd7f32; }
+.lb-name { font-family:'Alegreya',serif; font-size:16px; color:#fff; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.lb-score { font-family:'Montserrat',sans-serif; font-weight:600; font-size:13px; color:var(--blue); flex-shrink:0; }
+.lb-time  { font-family:'Montserrat',sans-serif; font-size:12px; color:var(--text3); flex-shrink:0; }
+.lb-empty { text-align:center; padding:60px 20px; color:var(--text3); font-family:'Alegreya',serif; font-size:17px; }
+
+/* ── BADGES ── */
+.badge-blue   { background:rgba(168,216,234,0.1); border-color:rgba(168,216,234,0.3); color:var(--blue); }
+.badge-yellow { background:rgba(245,197,24,0.1); border-color:rgba(245,197,24,0.3); color:var(--yellow); }
+.badge-green  { background:rgba(141,198,63,0.1); border-color:rgba(141,198,63,0.3); color:var(--green); }
+.badge-red    { background:rgba(224,112,112,0.1); border-color:rgba(224,112,112,0.3); color:var(--red); }
+
+/* ── IOS LIQUID GLASS RIPPLE ── */
+.glass-card, .topic-btn, .quiz-item, .td-action-btn, .aq-opt, .topic-prog-item {
+  position:relative; overflow:hidden;
+}
+.glass-card::after, .topic-btn::after, .quiz-item::after, .td-action-btn::after, .topic-prog-item::after {
+  content:''; position:absolute; inset:0; border-radius:inherit;
+  background:radial-gradient(circle at var(--rx,50%) var(--ry,50%), rgba(255,255,255,0.12) 0%, transparent 60%);
+  opacity:0; transition:opacity 0.4s;
+  pointer-events:none;
+}
+.glass-card:hover::after, .topic-btn:hover::after, .quiz-item:hover::after, .td-action-btn:hover::after, .topic-prog-item:hover::after { opacity:1; }
+
+  /* ── REELS PAGE ── */
+  #page-reels { display:none; flex-direction:column; overflow:hidden; }
+  #page-reels.active {
+    display:flex;
+    position:absolute; top:0; left:0; right:0; bottom:0; z-index:5;
+  }
+  .reels-filter-bar {
+    flex-shrink:0; display:flex; gap:6px;
+    padding:10px 14px 9px; overflow-x:auto; scrollbar-width:none;
+    background:rgba(10,16,26,.98); border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .reels-filter-bar::-webkit-scrollbar { display:none; }
+  .rf-chip {
+    flex-shrink:0; padding:5px 13px; border-radius:20px;
+    font-size:11px; font-family:'Montserrat',sans-serif; font-weight:600;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1);
+    color:rgba(255,255,255,.45); cursor:pointer; transition:all .18s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .rf-chip.on { background:var(--blue3); color:#fff; border-color:var(--blue3); }
+
+  /* Scroll container — snaps one card at a time */
+  .reels-snap {
+    flex:1; overflow-y:scroll; scroll-snap-type:y mandatory;
+    -webkit-overflow-scrolling:touch; overscroll-behavior:none; scrollbar-width:none;
+    padding:12px 14px;
+    box-sizing:border-box;
+  }
+  .reels-snap::-webkit-scrollbar { display:none; }
+
+  /* Each snap target — fills the visible area so only one shows at a time */
+  .reel-snap-item {
+    scroll-snap-align:start; scroll-snap-stop:always;
+    height:calc(100% - 14px); /* gap between cards */
+    width:100%;
+    margin-bottom:14px;
+    display:flex; align-items:stretch;
+  }
+
+  /* The visible card rectangle */
+  .reel-card {
+    width:100%; border-radius:22px; overflow:hidden;
+    background:linear-gradient(160deg, rgba(18,36,58,.98) 0%, rgba(10,18,28,.99) 100%);
+    border:1px solid rgba(255,255,255,.1);
+    box-shadow:0 8px 32px rgba(0,0,0,.6);
+    position:relative;
+    display:flex; flex-direction:column;
+  }
+
+  /* Top bg accent */
+  .reel-card-bg {
+    position:absolute; inset:0; pointer-events:none; z-index:0;
+    border-radius:22px;
+  }
+
+  /* TOP ROW: chapter tag + topic label */
+  .reel-card-top {
+    position:relative; z-index:2;
+    padding:18px 18px 0;
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  }
+  .reel-chapter-tag {
+    display:inline-flex; padding:4px 11px; border-radius:20px;
+    font-size:10px; font-family:'Montserrat',sans-serif; font-weight:700; letter-spacing:.05em;
+    background:rgba(168,216,234,.15); color:var(--blue2); border:1px solid rgba(168,216,234,.3);
+  }
+  .reel-topic-lbl {
+    font-size:10px; font-family:'Montserrat',sans-serif; font-weight:600;
+    color:rgba(255,255,255,.32); letter-spacing:.06em; text-transform:uppercase;
+  }
+
+  /* MAIN CONTENT: title + body — grows to fill card */
+  .reel-card-body {
+    position:relative; z-index:2;
+    flex:1; padding:14px 18px 16px;
+    display:flex; flex-direction:column; justify-content:center;
+    min-height:0;
+  }
+  .reel-title {
+    font-family:'Alegreya',serif; font-size:24px; font-weight:700;
+    color:#fff; line-height:1.28; margin-bottom:14px;
+    text-shadow:0 2px 12px rgba(0,0,0,.5);
+  }
+  .reel-body-text { font-size:15.5px; line-height:1.72; color:rgba(255,255,255,.88); }
+  .reel-body-text strong { color:#f5c518; font-weight:700; }
+  .reel-body-text p { margin-bottom:9px; }
+  .reel-body-text p:last-child { margin-bottom:0; }
+
+  /* BOTTOM ROW: like + save buttons inside the card */
+  .reel-card-footer {
+    position:relative; z-index:2;
+    display:flex; align-items:center; gap:10px;
+    padding:12px 18px 18px;
+    border-top:1px solid rgba(255,255,255,.06);
+  }
+  .reel-footer-btn {
+    display:flex; align-items:center; gap:7px;
+    padding:9px 18px; border-radius:50px;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1);
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+    font-family:'Montserrat',sans-serif; font-size:12px; font-weight:600;
+    color:rgba(255,255,255,.65); transition:all .2s;
+  }
+  .reel-footer-btn svg { width:17px; height:17px; flex-shrink:0; }
+  .reel-footer-btn:active { transform:scale(.94); }
+  .reel-footer-btn.liked {
+    background:rgba(255,40,90,.18); border-color:rgba(255,40,90,.35); color:#ff4d75;
+  }
+  .reel-footer-btn.saved {
+    background:rgba(90,175,207,.15); border-color:rgba(90,175,207,.3); color:var(--blue2);
+  }
+  .reel-hint {
+    margin-left:auto;
+    font-size:10px; font-family:'Montserrat',sans-serif;
+    color:rgba(255,255,255,.18); letter-spacing:.03em;
+  }
+
+  /* Heart pop on double-tap */
+  .heart-pop {
+    position:absolute; top:50%; left:50%; z-index:10; pointer-events:none;
+    font-size:88px; transform:translate(-50%,-50%) scale(0);
+    animation:heartPop .65s cubic-bezier(.17,.67,.35,1.3) forwards;
+  }
+  @keyframes heartPop {
+    0%   { transform:translate(-50%,-50%) scale(0); opacity:1; }
+    45%  { transform:translate(-50%,-50%) scale(1.25); opacity:1; }
+    100% { transform:translate(-50%,-50%) scale(.85); opacity:0; }
+  }
+  @keyframes likeAnim { 0%{transform:scale(1)} 30%{transform:scale(1.4)} 65%{transform:scale(.88)} 100%{transform:scale(1)} }
+
+  /* Likes & Saves modal */
+  #ls-modal {
+    display:none; position:fixed; inset:0; z-index:9000;
+    background:rgba(0,0,0,.7); backdrop-filter:blur(4px);
+    align-items:flex-end; justify-content:center;
+  }
+  #ls-modal.open { display:flex; }
+  .ls-sheet {
+    width:100%; max-height:80vh; border-radius:22px 22px 0 0;
+    background:#0f1923; border-top:1px solid rgba(255,255,255,.1);
+    display:flex; flex-direction:column; overflow:hidden;
+    animation:slideUp .3s ease;
+  }
+  .ls-header {
+    padding:16px 18px 12px; display:flex; align-items:center; justify-content:space-between;
+    border-bottom:1px solid rgba(255,255,255,.07); flex-shrink:0;
+  }
+  .ls-header h3 { font-family:'Alegreya',serif; font-size:20px; font-weight:700; color:#fff; }
+  .ls-close { background:none; border:none; cursor:pointer; color:rgba(255,255,255,.5); padding:4px; }
+  .ls-tabs { display:flex; flex-shrink:0; border-bottom:1px solid rgba(255,255,255,.07); }
+  .ls-tab {
+    flex:1; padding:11px; text-align:center;
+    font-family:'Montserrat',sans-serif; font-size:12px; font-weight:600;
+    color:rgba(255,255,255,.4); cursor:pointer; border-bottom:2px solid transparent; transition:all .2s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ls-tab.on { color:var(--blue); border-bottom-color:var(--blue); }
+  .ls-body { overflow-y:auto; flex:1; padding:12px 16px 24px; }
+  .ls-reel-item {
+    padding:13px 14px; border-radius:12px; margin-bottom:8px;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); cursor:pointer;
+  }
+  .ls-reel-ch { font-size:10px; font-family:'Montserrat',sans-serif; font-weight:700; color:var(--blue2); margin-bottom:4px; }
+  .ls-reel-title { font-family:'Alegreya',serif; font-size:16px; font-weight:600; color:#fff; }
+  .ls-empty { text-align:center; padding:40px 20px; color:rgba(255,255,255,.25); font-family:'Montserrat',sans-serif; font-size:13px; }
+  @keyframes slideUp { from{transform:translateY(40px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+  /* ── QA PAGE ── */
+  .qa-search-bar { display:flex; gap:8px; margin-bottom:12px; }
+  .qa-search-bar input { flex:1; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:12px 14px; color:#fff; font-family:'Alegreya',serif; font-size:16px; outline:none; transition:border-color .2s; }
+  .qa-search-bar input:focus { border-color:rgba(168,216,234,.4); }
+  .qa-search-bar input::placeholder { color:rgba(255,255,255,.3); }
+  .qa-search-bar button { background:var(--blue3); color:#fff; border:none; border-radius:12px; padding:0 18px; font-family:'Montserrat',sans-serif; font-weight:600; font-size:13px; cursor:pointer; -webkit-tap-highlight-color:transparent; flex-shrink:0; }
+  .qa-chips { display:flex; gap:6px; overflow-x:auto; padding-bottom:10px; margin-bottom:12px; scrollbar-width:none; }
+  .qa-chips::-webkit-scrollbar { display:none; }
+  .qa-chip { flex-shrink:0; padding:5px 12px; border-radius:20px; font-size:11px; font-family:'Montserrat',sans-serif; font-weight:600; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); color:rgba(255,255,255,.5); cursor:pointer; transition:all .18s; -webkit-tap-highlight-color:transparent; }
+  .qa-chip:active { background:var(--blue3); color:#fff; border-color:var(--blue3); }
+  .qa-card { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09); border-radius:14px; padding:14px; margin-bottom:10px; animation:pageIn .25s ease; }
+  .qa-card-tag { display:inline-flex; padding:2px 8px; border-radius:20px; font-size:10px; font-family:'Montserrat',sans-serif; font-weight:600; letter-spacing:.04em; background:rgba(168,216,234,.1); color:var(--blue); border:1px solid rgba(168,216,234,.18); margin-bottom:8px; }
+  .qa-card-q { font-family:'Alegreya',serif; font-size:15px; font-weight:600; color:#fff; line-height:1.5; margin-bottom:8px; }
+  .qa-card-a { font-size:13px; line-height:1.7; color:rgba(255,255,255,.72); }
+  .qa-empty { text-align:center; padding:40px 20px; color:rgba(255,255,255,.3); font-family:'Montserrat',sans-serif; font-size:13px; }
+  .qa-empty-icon { font-size:36px; margin-bottom:10px; }
+
+</style>
+
+</head>
+<body>
+<!-- SPLASH -->
+<div id="splash">
+  <div class="sp-logo">AS4</div>
+  <div class="sp-title">Mukhtasar al-Quduri Revision</div>
+  <div class="sp-sub">Chapter of Nikah — Until End of Kinayah in Talaq</div>
+  <div class="sp-pill">EXAM PREPARATION</div>
+  <div class="sp-line"></div>
+  <div class="sp-tsw">TheSunniWay</div>
+  <div class="sp-dev">Advanced Studies Level 4</div>
+</div>
+
+<!-- NAME MODAL -->
+<div id="name-modal" style="display:none">
+  <div class="nm-card">
+    <h2>Welcome</h2>
+    <p>Enter your name to track your progress and scores.</p>
+    <input class="nm-input" id="name-input" type="text" placeholder="Your name..." maxlength="40" autocomplete="off">
+    <button class="btn-glass" id="name-btn">Begin</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div id="header">
+    <div class="hdr-brand">
+      <span class="hdr-tsw">TheSunniWay</span>
+      <span class="hdr-sep">|</span>
+      <span class="hdr-as4">AS4</span>
+    </div>
+    <div class="hdr-user">Studying as: <span id="display-name">Student</span></div>
+  </div>
+
+  <div id="content">
+    <!-- HOME -->
+    <div id="page-home" class="page active">
+      <div class="home-hero">
+        <div class="home-hero-top">
+          <div>
+            <div class="home-greeting" id="home-greeting">Assalamu Alaykum</div>
+            <div class="home-greeting-sub">Mukhtasar al-Quduri — Your Progress</div>
+          </div>
+          <div class="progress-ring-wrap">
+            <svg viewBox="0 0 72 72">
+              <circle cx="36" cy="36" r="30" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6"/>
+              <circle id="overall-ring" cx="36" cy="36" r="30" fill="none" stroke="var(--blue)" stroke-width="6" stroke-linecap="round"
+                stroke-dasharray="188" stroke-dashoffset="188" style="transition:stroke-dashoffset 1.2s cubic-bezier(0.22,1,0.36,1)"/>
+            </svg>
+            <div class="progress-ring-center">
+              <div class="ring-pct" id="overall-pct">0%</div>
+              <div class="ring-label">OVERALL</div>
+            </div>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-pill glass-card">
+            <div class="stat-pill-val" id="stat-quizzes-done">0</div>
+            <div class="stat-pill-sub">Quizzes done</div>
+          </div>
+          <div class="stat-pill glass-card">
+            <div class="stat-pill-val" id="stat-best-score">—</div>
+            <div class="stat-pill-sub">Best score</div>
+          </div>
+          <div class="stat-pill glass-card">
+            <div class="stat-pill-val" id="stat-topics-mastered">0</div>
+            <div class="stat-pill-sub">Mastered</div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:14px 20px 6px">
+        <button onclick="openLSModal()" style="width:100%;padding:13px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(41,98,132,.35) 0%,rgba(20,38,60,.9) 100%);border:1px solid rgba(168,216,234,.2);cursor:pointer;display:flex;align-items:center;gap:12px;-webkit-tap-highlight-color:transparent;">
+          <span style="font-size:22px;">❤️</span>
+          <div style="text-align:left">
+            <div style="font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:#fff;">My Likes &amp; Saves</div>
+            <div style="font-family:'Montserrat',sans-serif;font-size:11px;color:rgba(255,255,255,.4);margin-top:1px;">View your liked and saved reels</div>
+          </div>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2" style="margin-left:auto"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div style="padding:16px 20px 10px">
+        <div class="section-label">Topic Progress</div>
+      </div>
+      <div class="topic-progress-list" id="home-topic-list"></div>
+    </div>
+
+    <!-- STUDY & PRACTISE (topics list) -->
+    <div id="page-study" class="page">
+      <div class="sp-header">
+        <h1>Study &amp; Practise</h1>
+        <p>Select a topic to study the text or practise questions</p>
+      </div>
+      <div class="topic-list" id="topic-list"></div>
+    </div>
+
+    <!-- TOPIC DETAIL -->
+    <div id="page-topic-detail" class="page">
+      <div class="td-header">
+        <button class="td-back" id="td-back-btn"><i data-feather="arrow-left"></i></button>
+        <div class="td-title" id="td-title">Topic</div>
+      </div>
+      <div class="td-body">
+        <div class="td-info-card glass-card" id="td-info"></div>
+        <div class="td-action-btn glass-card" id="td-study-btn">
+          <div class="td-action-icon" style="background:rgba(168,216,234,0.12);border:1px solid rgba(168,216,234,0.25)">
+            <i data-feather="book-open" style="color:var(--blue)"></i>
+          </div>
+          <div class="td-action-body">
+            <div class="td-action-title">Study</div>
+            <div class="td-action-sub">Read the book text for this topic</div>
+          </div>
+          <div class="td-action-arrow"><i data-feather="chevron-right"></i></div>
+        </div>
+        <div class="td-action-btn glass-card" id="td-practise-btn">
+          <div class="td-action-icon" style="background:rgba(141,198,63,0.1);border:1px solid rgba(141,198,63,0.25)">
+            <i data-feather="check-square" style="color:var(--green)"></i>
+          </div>
+          <div class="td-action-body">
+            <div class="td-action-title">Practise</div>
+            <div class="td-action-sub" id="td-practise-sub">Practice questions for this topic</div>
+          </div>
+          <div class="td-action-arrow"><i data-feather="chevron-right"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- READER (book text) -->
+    <div id="page-reader" class="page">
+      <div class="reader-header">
+        <button class="reader-back" id="reader-back-btn"><i data-feather="arrow-left"></i></button>
+        <div class="reader-title" id="reader-title">Study</div>
+      </div>
+      <div class="reader-body">
+        <div class="reader-arabic" id="reader-arabic"></div>
+        <div class="reader-text" id="reader-text"></div>
+      </div>
+    </div>
+
+    <!-- QUIZZES -->
+    <div id="page-quizzes" class="page">
+      <div class="quiz-section-title">Exam Priority</div>
+      <div class="quiz-list">
+        <div class="quiz-item glass-card" id="qi-exam">
+          <div class="qi-accent" style="background:var(--yellow)"></div>
+          <div class="qi-icon"><i data-feather="target" style="color:var(--yellow)"></i></div>
+          <div class="qi-body">
+            <div class="qi-title">Exam Priority Quiz</div>
+            <div class="qi-meta">All confirmed exam topics · 1 min per question</div>
+          </div>
+          <div class="qi-arrow"><i data-feather="chevron-right"></i></div>
+        </div>
+        <div class="quiz-item glass-card" id="qi-mega">
+          <div class="qi-accent" style="background:var(--red)"></div>
+          <div class="qi-icon"><i data-feather="zap" style="color:var(--red)"></i></div>
+          <div class="qi-body">
+            <div class="qi-title">Mega Quiz</div>
+            <div class="qi-meta">Every topic combined · Full revision</div>
+          </div>
+          <div class="qi-arrow"><i data-feather="chevron-right"></i></div>
+        </div>
+      </div>
+      <div class="quiz-section-title" style="margin-top:8px">Practice by Topic</div>
+      <div class="quiz-list" id="quiz-topic-list"></div>
+    </div>
+
+    <!-- ACTIVE QUIZ -->
+    <div id="page-quiz" class="page">
+      <div class="aq-header">
+        <div class="aq-title" id="aq-title">Quiz</div>
+        <div class="aq-timer" id="aq-timer"><i data-feather="clock"></i><span id="aq-time">00:00</span></div>
+        <button class="aq-exit" id="aq-exit-btn"><i data-feather="x"></i></button>
+      </div>
+      <div class="aq-progress"><div class="aq-progress-fill" id="aq-prog"></div></div>
+      <div class="aq-body">
+        <div class="aq-counter" id="aq-counter">Question 1 of 10</div>
+        <div class="aq-question" id="aq-question"></div>
+        <div class="aq-opts" id="aq-opts"></div>
+        <div class="aq-explanation" id="aq-exp"></div>
+        <div class="aq-nav">
+          <button class="aq-btn aq-btn-back" id="aq-prev">Back</button>
+          <button class="aq-btn aq-btn-next" id="aq-next" disabled>Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="page-results" class="page">
+      <div class="results-wrap">
+        <div class="results-ring-wrap">
+          <svg viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="8"/>
+            <circle id="res-ring" cx="70" cy="70" r="58" fill="none" stroke="var(--blue)" stroke-width="8" stroke-linecap="round"
+              stroke-dasharray="364" stroke-dashoffset="364" style="transition:stroke-dashoffset 1.2s cubic-bezier(0.22,1,0.36,1)"/>
+          </svg>
+          <div class="results-ring-center">
+            <div class="res-pct-big" id="res-pct">0%</div>
+            <div class="res-pct-sub" id="res-frac">0/0</div>
+          </div>
+        </div>
+        <div class="res-title" id="res-title">Well done!</div>
+        <div class="res-sub" id="res-sub"></div>
+        <div class="res-stats">
+          <div class="res-stat glass-card"><div class="res-stat-val" id="res-correct">0</div><div class="res-stat-lbl">Correct</div></div>
+          <div class="res-stat glass-card"><div class="res-stat-val" id="res-wrong">0</div><div class="res-stat-lbl">Wrong</div></div>
+          <div class="res-stat glass-card"><div class="res-stat-val" id="res-time">0:00</div><div class="res-stat-lbl">Time</div></div>
+        </div>
+        <div class="res-btns">
+          <button class="aq-btn aq-btn-next" style="padding:12px 28px" id="res-retry">Retry</button>
+          <button class="aq-btn aq-btn-back" style="padding:12px 28px" id="res-back">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLASHCARDS -->
+    <div id="page-flashcards" class="page">
+      <div class="fc-header"><h1>Flashcards</h1></div>
+      <div class="fc-topics" id="fc-topics"></div>
+      <div class="fc-card-wrap">
+        <div class="fc-card" id="fc-card">
+          <div class="fc-face">
+            <span class="fc-tag badge-blue" id="fc-tag">Topic</span>
+            <div class="fc-arabic" id="fc-arabic"></div>
+            <div class="fc-q" id="fc-q">Select a topic above to begin</div>
+            <div class="fc-hint">Tap card to reveal answer</div>
+          </div>
+          <div class="fc-face fc-back-face">
+            <span class="fc-tag badge-green">Answer</span>
+            <div class="fc-a" id="fc-a"></div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="fc-nav-btn" id="fc-prev">Prev</button>
+        <div class="fc-counter" id="fc-counter">0 / 0</div>
+        <button class="fc-nav-btn" id="fc-next">Next</button>
+      </div>
+    </div>
+
+    <!-- LEADERBOARD -->
+    <div id="page-leaderboard" class="page">
+      <div class="lb-header"><h1>Leaderboard</h1></div>
+      <div class="lb-filter-wrap">
+        <select class="lb-select" id="lb-select">
+          <option value="all">All Quizzes</option>
+          <option value="nikah-contract">Nikah Contract</option>
+          <option value="mahramat">Mahramat</option>
+          <option value="mahr">Mahr</option>
+          <option value="wali-kafaah">Wali &amp; Kafaah</option>
+          <option value="rada">Radah</option>
+          <option value="talaq-types">Types of Talaq</option>
+          <option value="sarih">Explicit Divorce</option>
+          <option value="bikr-thayyib">Bikr &amp; Thayyib</option>
+          <option value="misc-nikah">Misc Nikah</option>
+          <option value="exam-priority">Exam Priority</option>
+          <option value="mega">Mega Quiz</option>
+        </select>
+      </div>
+      <div class="lb-table-wrap" id="lb-rows"></div>
+      <div id="lb-empty" class="lb-empty" style="display:none">No scores yet — complete a quiz to appear here</div>
+    </div>
+  
+<!-- REELS PAGE -->
+  <div id="page-reels" class="page">
+    <div class="reels-filter-bar" id="reels-filter-bar"></div>
+    <div class="reels-snap" id="reel-snap"></div>
+  </div>
+
+  <!-- QA PAGE -->
+  <div id="page-qa" class="page">
+    <div class="page-header" style="padding:18px 18px 10px;">
+      <h2 style="font-family:'Alegreya',serif;font-size:22px;font-weight:700;color:#fff;">Q &amp; A</h2>
+      <p style="font-size:12px;color:rgba(255,255,255,.4);font-family:'Montserrat',sans-serif;margin-top:2px;">Search through key questions from Mukhtasar al-Quduri</p>
+    </div>
+    <div style="padding:0 16px 16px;">
+      <div class="qa-search-bar">
+        <input type="text" id="qa-input" placeholder="Search questions or topics…" />
+        <button onclick="qaSearch()">Go</button>
+      </div>
+      <div class="qa-chips" id="qa-chips">
+        <span class="qa-chip" onclick="qaQuick(this,'Nikah')">Nikah</span>
+        <span class="qa-chip" onclick="qaQuick(this,'Mahr')">Mahr</span>
+        <span class="qa-chip" onclick="qaQuick(this,'Talaq')">Talaq</span>
+        <span class="qa-chip" onclick="qaQuick(this,'Wali')">Wali</span>
+        <span class="qa-chip" onclick="qaQuick(this,'Witnesses')">Witnesses</span>
+        <span class="qa-chip" onclick="qaQuick(this,'Rada')">Rada'</span>
+        <span class="qa-chip" onclick="qaQuick(this,'Iddah')">Iddah</span>
+        <span class="qa-chip" onclick="qaQuick(this,'Mahramat')">Mahramat</span>
+      </div>
+      <div id="qa-results"></div>
+    </div>
+  </div>
+
+  </div>
+
+  <!-- LIKES & SAVES MODAL -->
+  <div id="ls-modal">
+    <div class="ls-sheet">
+      <div class="ls-header">
+        <h3>❤️ My Likes &amp; Saves</h3>
+        <button class="ls-close" onclick="closeLSModal()">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="ls-tabs">
+        <div class="ls-tab on" id="ls-tab-likes" onclick="switchLSTab('likes')">❤️ Liked</div>
+        <div class="ls-tab" id="ls-tab-saves" onclick="switchLSTab('saves')">🔖 Saved</div>
+      </div>
+      <div class="ls-body" id="ls-body"></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav id="bottom-nav">
+    <button class="nav-btn active" data-page="home">
+      <i data-feather="home"></i><span>Home</span>
+    </button>
+    <button class="nav-btn" data-page="study">
+      <i data-feather="book-open"></i><span>Study</span>
+    </button>
+    <button class="nav-btn" data-page="quizzes">
+      <i data-feather="edit-3"></i><span>Quizzes</span>
+    </button>
+    <button class="nav-btn" data-page="flashcards">
+      <i data-feather="layers"></i><span>Cards</span>
+    </button>
+    <button class="nav-btn" data-page="leaderboard">
+      <i data-feather="award"></i><span>Scores</span>
+    </button>
+    <button class="nav-btn" data-page="reels">
+      <i data-feather="film"></i><span>Reels</span>
+    </button>
+    <button class="nav-btn" data-page="qa">
+      <i data-feather="message-circle"></i><span>Q&amp;A</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+// =================== DATA ===================
+var TOPICS = [
+  {id:"nikah-contract", title:"Nikah: The Contract",       desc:"Ijab, Qabul, witnesses, valid words",         color:"var(--blue)",   icon:"book-open",    bookId:"nikah-contract"},
+  {id:"words-nikah",    title:"Words of Nikah",             desc:"Valid and invalid marriage words",            color:"var(--blue2)",  icon:"message-square",bookId:"words-nikah"},
+  {id:"mahramat",       title:"Mahramat",                    desc:"Prohibited women — lineage, radah, in-law",   color:"var(--red)",    icon:"slash",        bookId:"mahramat"},
+  {id:"non-muslim",     title:"Non-Muslim Marriages",        desc:"Kitabiyyat, ihram, apostasy rulings",         color:"var(--yellow)", icon:"globe",        bookId:"non-muslim"},
+  {id:"bikr-thayyib",  title:"Bikr and Thayyib",            desc:"Consent and options for virgin vs married",   color:"var(--green)",  icon:"users",        bookId:"bikr-thayyib"},
+  {id:"wali-kafaah",   title:"Wali and Kafaah",             desc:"Guardianship and suitability",                color:"var(--yellow)", icon:"shield",       bookId:"wali"},
+  {id:"mahr",           title:"Mahr: Dowry",                 desc:"Minimum, mahr al-mithl, seclusion, gifts",    color:"var(--green)",  icon:"star",         bookId:"mahr"},
+  {id:"rada",           title:"Radah: Suckling",             desc:"Period, laban al-fahl, mixing, testimony",    color:"var(--blue)",   icon:"droplet",      bookId:"rada"},
+  {id:"talaq-types",   title:"Three Types of Talaq",        desc:"Ahsan, Sunnah, Bid'ah",                      color:"var(--yellow)", icon:"list",         bookId:"talaq-types"},
+  {id:"sarih",          title:"Explicit Divorce (Sarih)",    desc:"Words of sarih, raj'i, intention",            color:"var(--red)",    icon:"message-circle",bookId:"sarih"},
+  {id:"misc-nikah",    title:"Miscellaneous Nikah",          desc:"Non-Muslim, apostasy, time distribution",     color:"var(--yellow)", icon:"bookmark",     bookId:"misc-nikah"},
+];
+
+// Topics that have quiz questions
+var QUIZ_TOPICS = ["nikah-contract","mahramat","wali-kafaah","mahr","rada","talaq-types","sarih","bikr-thayyib","misc-nikah"];
+
+var ALL_QUESTIONS = {};
+
+ALL_QUESTIONS["nikah-contract"] = [
+  {q:"How is a nikah contract concluded?",opts:["By offer (ijab) and acceptance (qabul)","By the wali signing a document","By payment of mahr alone","By the witness making a declaration"],ans:0,exp:"The marriage contract is concluded by ijab (offer) and qabul (acceptance), using two statements in the past tense, or one in the past and one in the future tense."},
+  {q:"What is the minimum number of witnesses required for a valid nikah?",opts:["One male Muslim witness","Two free, major, sane Muslim males OR one male and two females","Two female witnesses suffice","No witnesses are needed if the couple agree"],ans:1,exp:"The marriage of Muslims is not concluded except in the presence of two male witnesses who are free, major, sane Muslims, or one man and two women."},
+  {q:"Which of the following words DOES constitute a valid nikah contract?",opts:["Ijarah (lease)","Ibaah (permissibility)","Tamlik (ownership)","I'arah (loan)"],ans:2,exp:"The marriage contract is concluded with the words: nikah, tazwij, tamlik, hibah, and sadaqah. It is NOT concluded with: ijarah, i'arah, or ibaah."},
+  {q:"Which words does the Quduri explicitly state do NOT conclude a nikah?",opts:["Nikah and Tazwij","Hibah and Sadaqah","Ijarah, I'arah and Ibaah","Tamlik and Tazwij"],ans:2,exp:"It is not concluded with the words: ijarah (lease), i'arah (loan) or ibaah (permissibility)."},
+  {q:"What is the ruling on temporary marriage (mut'ah)?",opts:["Valid if both parties agree","Valid if mahr is mentioned","Void (batil)","Disliked but valid"],ans:2,exp:"Temporary marriage (mut'ah) and marriage of a set duration (muwaqqat) are void."},
+  {q:"If a Muslim man marries a dhimmi woman with dhimmi witnesses, what is Abu Hanifah's position?",opts:["It is valid","It is invalid","It is suspended","It is disliked but valid"],ans:0,exp:"According to Abu Hanifah and Abu Yusuf it is permitted. Muhammad said it requires two Muslim male witnesses."},
+  {q:"The word Hibah (gift) can constitute a nikah. For ordinary people, what is additionally needed?",opts:["Nothing extra","Mahr must be mentioned","Only witnesses","Two walis must agree"],ans:1,exp:"For ordinary people, hibah as a nikah word requires that mahr is stipulated, distinguishing it from the privilege exclusive to the Prophet."},
+  {q:"If a man says to a woman 'I marry you for ten days,' what is the ruling?",opts:["Valid but disliked","Valid with a penalty","Void — this is mut'ah","Suspended on her acceptance"],ans:2,exp:"A marriage stipulating a time limit is void. This is the forbidden mut'ah marriage."},
+  {q:"Can the son of a paternal uncle marry his uncle's minor daughter to himself?",opts:["No, never permitted","Yes, this is permitted","Only if the father consents","Only if she is a thayyib"],ans:1,exp:"It is permitted for the son of the paternal uncle to marry the minor daughter of his paternal uncle to himself."},
+  {q:"What is the ruling on nikah contracted without mentioning a dowry?",opts:["The nikah is invalid","Valid; she gets mahr al-mithl upon consummation or death","The nikah is suspended","She is owed nothing"],ans:1,exp:"The marriage contract is valid even if the dowry is not mentioned. She is then entitled to mahr al-mithl upon consummation or death."},
+  {q:"Marriage of a minor boy or girl is valid when:",opts:["They consent personally","The qadi approves it","The guardian gives them in marriage","Two relatives agree"],ans:2,exp:"The marriage of a minor boy and of a minor girl is permitted when the guardian gives them in marriage."},
+  {q:"Who CANNOT act as a witness to nikah?",opts:["A man punished for qadhf","A non-Muslim witnessing a non-Muslim nikah","A child or an insane person","A traveller"],ans:2,exp:"Witnesses must be free, major, and sane. A child or insane person cannot be a witness."},
+  {q:"If a man marries two women in a single contract and only one is lawful for him, what happens?",opts:["Both marriages are void","The marriage to the lawful one is valid; the other is void","Both are suspended","The qadi decides"],ans:1,exp:"The marriage with the one whose marriage is lawful is valid and the marriage with the other woman is void."},
+  {q:"When a woman authorises a man to marry her to himself with two witnesses present, what is the ruling?",opts:["Invalid","Valid","Valid only if the wali is absent","Disliked"],ans:1,exp:"When a woman authorises a man to marry her to himself and he concludes it in the presence of two male witnesses, it is valid."},
+  {q:"Can the marriage contract be concluded using the future tense only?",opts:["Yes, two future tense statements suffice","No — at least one statement must be in the past tense","Yes if witnessed by three people","No, both must be past tense"],ans:1,exp:"Two past tense statements work, or one past and one future. Two future tense statements alone do not suffice."}
+];
+
+ALL_QUESTIONS["mahramat"] = [
+  {q:"Which of the following is a FOREVER mahram by lineage (nasab)?",opts:["Mother-in-law","Foster sister","Paternal aunt (father's sister)","Step-daughter (if not consummated)"],ans:2,exp:"The paternal aunt (father's sister) is a forever mahram by nasab (lineage) — listed explicitly in the Quduri."},
+  {q:"The mother of a man's wife (mother-in-law) is forbidden to him:",opts:["Only after consummation","Whether or not he has had intercourse with her daughter","Only during the iddah period","Only while married to her daughter"],ans:1,exp:"The mother of his wife is forbidden whether he has had sexual intercourse with her daughter or not."},
+  {q:"The daughter of his wife (step-daughter) becomes forever forbidden when:",opts:["The marriage contract is written","He has consummated the marriage with her mother","She reaches puberty","The wali declares it"],ans:1,exp:"The daughter of his wife is forbidden after he has had sexual intercourse with her mother — regardless of whether the daughter is in his guardianship or not."},
+  {q:"Which of the following is a FOREVER mahram by radah (suckling)?",opts:["Wife's mother","Father's wife","Foster mother who suckled him","Ex-wife during iddah"],ans:2,exp:"His foster mother who breastfed him is a forever mahram by radah."},
+  {q:"Can a man marry the daughter of a husband his current wife had before?",opts:["No, she is forever forbidden","Yes, there is no objection","Only after divorce","Only if she was never married"],ans:1,exp:"There is no objection for someone to combine a woman with the daughter of a husband she had before."},
+  {q:"If a man commits zina with a woman, which of her relatives become forbidden to him?",opts:["Only her","Her sisters","Her mother and daughter","Her entire family"],ans:2,exp:"Whoever commits unlawful sexual intercourse (zina) with a woman, her mother and her daughter are forbidden to him in marriage."},
+  {q:"Can a man marry his wife's sister while still married to his wife?",opts:["No, you cannot combine two sisters in marriage","Yes, if the first wife consents","Yes, if he intends to divorce the first wife","Only if they live separately"],ans:0,exp:"One is not to combine two sisters by marriage, nor in sexual intercourse by lawful ownership."},
+  {q:"What is the rule regarding combining a woman with her maternal aunt in marriage?",opts:["It is permitted","It is disliked","It is not permitted","It depends on the wali"],ans:2,exp:"One is not to combine a woman with her paternal aunt, maternal aunt, the daughter of her sister or the daughter of her brother."},
+  {q:"The general rule for forbidden combinations is:",opts:["Any two women related to each other","Any woman who would be forbidden to the other if she were male","Any two women from the same family","Any women who share a wali"],ans:1,exp:"One is not to combine two women in such a way that if either of the two was a man, it would not be permitted for him to marry the other."},
+  {q:"The wife of his son is:",opts:["Permitted after the son divorces her","Forever forbidden to him","Only forbidden while the son is alive","Forbidden only if he has seen her"],ans:1,exp:"The wife of his son and the wives of his grandsons are forever forbidden."},
+  {q:"By musaharah (in-law relations), which woman is ALWAYS forbidden regardless of consummation?",opts:["Step-daughter","Mother-in-law","Sister-in-law","Aunt-in-law"],ans:1,exp:"The mother of his wife (mother-in-law) is forbidden whether he has had sexual intercourse with the daughter or not."},
+  {q:"Can a man marry more than four women simultaneously?",opts:["Yes if he can maintain justice","No, four is the maximum for a free man","Yes if they all consent","Only a caliph may have more"],ans:1,exp:"The free man is allowed to marry four free women and slave-women, but he is not permitted to marry more than that."},
+  {q:"If a free man divorces one of his four wives with a ba'in divorce, when may he take a new fourth wife?",opts:["Immediately after pronouncing the divorce","After the divorced wife's iddah completes","After she remarries","After one full year"],ans:1,exp:"If the free man divorces one of the four wives with a final divorce, it is not permitted for him to marry another fourth wife until the divorcee completes her waiting period (iddah)."},
+  {q:"Marriage to women of which religion is explicitly permitted?",opts:["Magian women","Idol-worshipping women","Women of the People of the Book","Star-worshipping Sabian women"],ans:2,exp:"Marriage to women of the People of the Book (kitabiyyat) is allowed, but marriage to Magian women is not permitted, nor to idol-worshipping women."},
+  {q:"Can a master marry his own slave-woman?",opts:["Yes, with witnesses","No, this is not permitted","Only if he sets her free first","Yes, without conditions"],ans:1,exp:"It is not permitted for a master to marry his own slave-woman, nor for a free woman to marry her own slave."},
+  {q:"How many wives can a slave man have at one time?",opts:["One only","Two","Three","Four"],ans:1,exp:"The slave is not allowed to marry more than two women at any one time."},
+  {q:"Which of the following is a mahram by musaharah (in-law relationship)?",opts:["Wife's sister","Wife's cousin","Father's wife (step-mother)","Mother's sister"],ans:2,exp:"The wife of his father (step-mother) is a forever mahram by musaharah — listed as number 12 in the Quduri's list."},
+  {q:"Name all three categories of forever mahramat.",opts:["Nasab only","Nasab and radah only","Nasab, radah (suckling) and musaharah (in-law relations)","Nasab, radah and zina"],ans:2,exp:"The three categories of forever mahramat are: 1. Nasab (lineage), 2. Radah (suckling/fosterage), 3. Musaharah (in-law relations)."}
+];
+
+ALL_QUESTIONS["mahr"] = [
+  {q:"What is the minimum amount of mahr according to Imam Abu Hanifah?",opts:["Five dirhams","Ten dirhams","One dirham","Whatever is agreed"],ans:1,exp:"The minimum amount of dowry is ten dirhams. If someone specifies less than ten dirhams, she has ten dirhams."},
+  {q:"If a man consummated the marriage, what mahr is the wife entitled to?",opts:["Half the specified mahr","Full specified mahr or mahr al-mithl","No mahr","Mahr al-mithl only"],ans:1,exp:"Whatever has been mentioned is due upon him if he consummates the marriage or if he dies leaving her as his widow."},
+  {q:"If a man divorces his wife before consummation and before seclusion, what is she entitled to?",opts:["Full mahr","Mahr al-mithl","Half the specified mahr","Consolation gift (mut'ah)"],ans:2,exp:"If he divorces her prior to consummation or before seclusion, she is entitled to half of what was mentioned as dowry."},
+  {q:"What is a consolation gift (mut'ah) in the context of mahr?",opts:["A temporary marriage","Three garments given to certain divorcees","A type of nikah","The minimum mahr"],ans:1,exp:"Mut'ah here is a consolation gift — three garments: a shirt, a head-covering, and a large outer wrapper."},
+  {q:"What three items constitute the consolation gift (mut'ah)?",opts:["Gold, silver, food","A shirt, a head-covering, a large outer wrapper","Clothes, jewellery, furniture","Depends on the husband's wealth"],ans:1,exp:"The mut'ah is three garments: 1. A shirt, 2. A head-covering, 3. A large outer wrapper."},
+  {q:"If a husband dies before consummation, is the wife entitled to mahr?",opts:["No mahr","Half the mahr","Full specified mahr or mahr al-mithl","Consolation gift only"],ans:2,exp:"Full mahr is due if the husband dies leaving her as his widow, even without consummation."},
+  {q:"If a marriage is contracted with wine or swine as mahr, what happens?",opts:["The nikah is void","Nikah is valid, she gets mahr al-mithl","The nikah is suspended","Mahr of wine is accepted"],ans:1,exp:"If a Muslim marries her for wine or swine, the marriage contract is permitted, but she is entitled to the customary dowry (mahr al-mithl)."},
+  {q:"What is mahr al-mithl?",opts:["A fixed amount of ten dirhams","The customary dower of women similar to her in status","Half the specified mahr","The mahr agreed upon by both parties"],ans:1,exp:"Mahr al-mithl is the customary dower determined by the dowry of her sisters, paternal aunts, and daughters of her paternal uncle."},
+  {q:"When is a seclusion (khalwa) NOT considered a valid seclusion?",opts:["When they are in a private room","When one is ill, fasting in Ramadan, in ihram, or she is menstruating","When witnesses are present","When the wife refuses to speak"],ans:1,exp:"If either is ill, fasting during Ramadan, in ihram for hajj or umrah, or she is menstruating — then it is not a valid seclusion."},
+  {q:"A man whose genitals are amputated (majbub) secludes with his wife then divorces her. She is entitled to:",opts:["No mahr","Half mahr","Full mahr according to Abu Hanifah","Consolation gift only"],ans:2,exp:"When a man whose genitals are amputated secludes himself with his wife and then divorces her, she is entitled to the full dowry, according to Abu Hanifah."},
+  {q:"Which divorcee is NOT entitled to a consolation gift (mut'ah)?",opts:["One divorced after consummation","One divorced before consummation but after specifying mahr","One divorced before consummation AND without specifying mahr","One divorced during illness"],ans:2,exp:"A consolation gift is recommended for every divorcee EXCEPT she who is divorced before consummation without any specified mahr."},
+  {q:"Mahr al-mithl is determined by comparing the woman to:",opts:["Her mother and maternal aunt","Her sisters, paternal aunts, daughters of paternal uncle","Any Muslim woman of her age","The husband's financial capacity"],ans:1,exp:"The customary dowry is determined by the dowry of her sisters, her paternal aunts and the daughters of her paternal uncle — not her mother or maternal aunt unless they are from her tribe."},
+  {q:"Mahr al-mithl takes into account which factors?",opts:["Age only","Age, beauty, wealth, intellect, religion, lineage, land and epoch","Lineage and age only","Beauty and wealth only"],ans:1,exp:"For mahr al-mithl, the women compared must be equal in: age, beauty, wealth, intellect, religion, lineage, land and epoch."},
+  {q:"If the husband increases the mahr after the contract, when is this increment binding?",opts:["Always binding","Only if consummation occurs or husband dies","Never binding after contract","Only if the wali agrees"],ans:1,exp:"The increment is binding if he consummates the marriage or dies leaving her as his widow. The increment lapses if he divorces her prior to sexual intercourse."},
+  {q:"When the guardian takes responsibility for the dowry, the wife can demand it from:",opts:["Only the husband","Only the guardian","Either the husband or the guardian","A court only"],ans:2,exp:"When the guardian takes responsibility of the dowry, the woman has the option of demanding it from her husband or from her guardian."},
+  {q:"In a shighar (exchange marriage), what mahr is each bride entitled to?",opts:["No mahr — it is a barter","Mahr al-mithl","Half the other bride's mahr","The mahr agreed in the contract"],ans:1,exp:"In a shighar marriage, both contracts are valid and each of the two brides is entitled to mahr al-mithl."}
+];
+
+ALL_QUESTIONS["wali-kafaah"] = [
+  {q:"Who are the guardians (awliya) in nikah?",opts:["Any Muslim male","The asabah (consanguine/agnatic relatives)","Only the father and grandfather","The qadi always"],ans:1,exp:"The guardian in marriage is the asabah — consanguine relatives."},
+  {q:"If the father or grandfather gives a minor in marriage, what is the ruling after they come of age?",opts:["They have the option to continue or leave","There is no option for them after maturity","The qadi can annul it","They must re-confirm the nikah"],ans:1,exp:"If the father or grandfather marries them off, there is no option for them after attaining the age of majority."},
+  {q:"Who has NO right to be a wali over a Muslim woman?",opts:["Her paternal uncle","A slave, minor, insane person, or non-Muslim (kafir)","A maternal uncle","Her adult brother"],ans:1,exp:"There is no right of guardianship for a slave, minor, the insane, nor for the non-Muslim (kafir) over a Muslim woman."},
+  {q:"Abu Hanifah's unique position on who can give a woman in marriage includes:",opts:["Only the asabah","Anyone the qadi approves","Non-male relatives like a sister, mother, maternal aunt","Any Muslim in the community"],ans:2,exp:"Abu Hanifah said it is permitted for people other than male relatives to give away in marriage, such as a sister, mother and maternal aunt."},
+  {q:"What is 'ghaybah munqati'ah' (disconnected absence)?",opts:["The guardian being deceased","Being in a city convoys do not reach except once a year","Being abroad for more than 6 months","Not responding to letters for 3 months"],ans:1,exp:"Disconnected absence is when one is in a city which convoys do not reach except once a year."},
+  {q:"If the closest wali is absent with disconnected absence, who can act?",opts:["No one — the nikah must wait","The next closest relative in proximity","The qadi only","Two Muslims act together"],ans:1,exp:"When the most closely-related guardian is absent with disconnected absence, it is permitted for whoever is next in proximity to give her away in marriage."},
+  {q:"Kafaah (suitability) is considered in which factors?",opts:["Lineage and religion only","Lineage, religion, wealth (mahr and nafaqah), and skills","Beauty, wealth, and age","Religion only in the Hanafi school"],ans:1,exp:"Suitability is taken into account regarding lineage, religion and wealth — that is, that he possesses the mahr and nafaqah — and also regarding skills."},
+  {q:"If a woman marries someone not her kufu (equal), who may seek separation?",opts:["Only she can seek separation","The guardians may seek separation","The husband can annul it","Anyone in the community"],ans:1,exp:"Suitability in marriage is to be reckoned with. If a woman marries someone without equal status, the guardians may seek separation."},
+  {q:"If a woman reduces her mahr below mahr al-mithl, what can her guardians do?",opts:["Nothing — it is her right","They can oppose her until full mahr al-mithl is paid or separation occurs","They can increase it on her behalf","They can void the nikah"],ans:1,exp:"When a woman reduces her mahr below mahr al-mithl, the guardians may oppose her until the customary dowry is given complete or the husband is separated from her."},
+  {q:"Can a father reduce the mahr al-mithl when giving his minor daughter in marriage?",opts:["No, only the qadi can","Yes — permitted for the father and grandfather","Yes, but only with the girl's consent","No, it is always binding"],ans:1,exp:"When a father gives his minor daughter in marriage and reduces mahr al-mithl, that is permitted for him. That is not allowed for anyone other than the father and the grandfather."},
+  {q:"A free adult sane woman contracts her own nikah without a wali. According to Abu Hanifah, this is:",opts:["Void","Disliked but valid","Valid","Only valid with qadi approval"],ans:2,exp:"The marriage of a free, major, sane woman is concluded with her consent even without a guardian, according to Abu Hanifah."},
+  {q:"A minor male relative cannot be a wali because:",opts:["He lacks wealth","He lacks guardianship capacity — a minor cannot be a wali","He must be of the asabah","Only fathers and grandfathers can"],ans:1,exp:"There is no right of guardianship for a minor — he lacks the legal capacity to act as guardian."}
+];
+
+ALL_QUESTIONS["rada"] = [
+  {q:"According to Abu Hanifah, what is the maximum period of radah?",opts:["Two years","Eighteen months","Thirty months","Three years"],ans:2,exp:"According to Abu Hanifah, the period for suckling is thirty months. According to Abu Yusuf and Muhammad, it is two years."},
+  {q:"According to Abu Yusuf and Muhammad, the period of radah is:",opts:["Thirty months","Twenty-four months (two years)","Eighteen months","Until weaning"],ans:1,exp:"According to them, the period is two years (twenty-four months)."},
+  {q:"What happens if suckling occurs after the period of radah has ended?",opts:["Prohibition still applies","The ruling of prohibition is NOT attached to it","It depends on the amount suckled","Only partial prohibition applies"],ans:1,exp:"When the period for suckling elapses, the ruling of prohibition is not attached to the suckling."},
+  {q:"The general rule for radah prohibitions is:",opts:["Suckling creates entirely different prohibitions than lineage","Every person forbidden by lineage is also forbidden by radah — with two exceptions","Radah only forbids the mother and sisters","Radah creates fewer prohibitions than lineage"],ans:1,exp:"Every person becomes prohibited for marriage due to suckling who is prohibited due to lineage — with the two mentioned exceptions."},
+  {q:"What are the TWO exceptions where radah differs from lineage prohibition?",opts:["Mother of foster sister is permitted; sister of foster son is permitted","Mother of foster sister is forbidden; sister of foster son is forbidden","Foster aunt is permitted; foster grandmother is forbidden","No exceptions exist"],ans:0,exp:"The mother of his sister through suckling — it IS permitted to marry her (unlike his biological sister's mother). The sister of his son-through-suckling — it IS permitted to marry her (unlike the sister of his biological son)."},
+  {q:"What is laban al-fahl (milk of the stallion)?",opts:["Milk from a male child","Prohibition extending through the husband whose intercourse caused the milk","Animal milk mixed with human milk","A type of suckling that does not create prohibition"],ans:1,exp:"Laban al-fahl is prohibition attached to the milk engendered by the husband. The nursed infant becomes mahram to the husband, his fathers and his sons."},
+  {q:"Can a man marry the sister of his brother-through-suckling?",opts:["No, she is forbidden like the sister of his biological brother","Yes, it is permitted","Only if she is not a mahram by lineage","Scholars differed"],ans:1,exp:"It is permitted for a man to marry the sister of his brother-through-suckling, just as it is permitted for him to marry the sister of his biological brother."},
+  {q:"Two infants who suckled from the same woman — can they marry each other?",opts:["Yes if they are not related by blood","No, neither is permitted to marry the other","Yes if they are of opposite sex","Only with special permission"],ans:1,exp:"Every two infants who came together on the breast of one woman are neither of them permitted to marry the other."},
+  {q:"Can a woman who was suckled marry any male child of the woman who suckled her?",opts:["Yes, all sons","No, she cannot marry any of them","Only step-sons","Yes, if they were not suckled together"],ans:1,exp:"It is not permitted for the woman who has been suckled to marry any male child of the woman who suckled her."},
+  {q:"If human milk mixes with water and the water is predominant, what is the ruling?",opts:["Prohibition is attached","Prohibition is NOT attached","It is disliked but prohibition applies","Scholars differed on this"],ans:1,exp:"When the milk mixes with water and the milk is predominant, prohibition is attached. But if the water is predominant, prohibition is not attached."},
+  {q:"If human milk mixes with FOOD and the milk is predominant, what is Abu Hanifah's ruling?",opts:["Prohibition is attached","Prohibition is NOT attached","It depends on how much food","Prohibition only in large amounts"],ans:1,exp:"According to Abu Hanifah, when milk mixes with food, prohibition is NOT attached even though the milk is predominant. Abu Yusuf and Muhammad said prohibition is attached."},
+  {q:"If milk mixes with medicine and the milk is predominant, what is the ruling?",opts:["Prohibition is attached","Prohibition is not attached","Depends on the medicine","Prohibition only for certain medicines"],ans:0,exp:"When it mixes with medicine and the milk is predominant, prohibition is attached to it."},
+  {q:"Is prohibition attached to milk extracted from a woman after her death?",opts:["No — death terminates all rulings","Yes, prohibition is still attached","Only if it was expressed during life","Scholars differed only here"],ans:1,exp:"When milk is extracted from a woman after her death and dripped into the child's throat, prohibition is attached to it."},
+  {q:"If a man's milk is produced and fed to an infant, does it create prohibition?",opts:["Yes, same as a woman's milk","No, prohibition is NOT attached to male milk","Only if he is the infant's guardian","Scholars strongly differed"],ans:1,exp:"When milk is produced by a man and he feeds it to an infant, prohibition is not attached to it."},
+  {q:"Two infants drink from the milk of the same sheep or goat. Is there a suckling relationship?",opts:["Yes, same as human milk","No, there is no suckling relationship between them","Yes but only partial prohibition","Scholars differed"],ans:1,exp:"When two infants drink from the milk of one sheep or goat, there is no suckling relationship between them."},
+  {q:"If a man marries a minor girl and adult woman, and the adult breastfeeds the minor girl — what happens?",opts:["Only the adult wife is forbidden","Only the minor girl is forbidden","Both become forbidden to the husband","Only the nikah with the minor is void"],ans:2,exp:"When a man marries a minor girl and an adult woman, and the adult woman breastfeeds the minor girl after the marriage, both are prohibited to the husband."},
+  {q:"What testimony is required to establish a suckling relationship?",opts:["One woman's testimony suffices","The testimony of women individually is not accepted; must be two men, or one man and two women","Three women are required","The breastfeeding mother alone is sufficient"],ans:1,exp:"The testimony of women in the case of suckling is not accepted individually; it is only reliably established with the testimony of two men, or one man and two women."},
+  {q:"When two women's milk mixes, who does prohibition apply to according to Abu Hanifah?",opts:["Neither woman","Both women","The one whose milk was more","The one whose milk was less"],ans:2,exp:"When the milk of two women mixes, prohibition is attached to the one of the two whose milk was more, according to Abu Hanifah and Abu Yusuf. Muhammad said prohibition is attached to both of them."}
+];
+
+ALL_QUESTIONS["talaq-types"] = [
+  {q:"How many types of talaq does the Quduri mention?",opts:["Two","Three","Four","Five"],ans:1,exp:"Divorce is of three types: 1. Ahsan (best), 2. Talaq al-Sunnah, 3. Talaq al-Bid'ah."},
+  {q:"What is the ahsan (best) form of divorce?",opts:["Three divorces in three separate utterances","One divorce during purity, no intercourse, leave until iddah ends","Two divorces one month apart","Divorce by written document"],ans:1,exp:"The best form of divorce is a single pronouncement of divorce during one period of purity in which he does not have sexual intercourse with her, then he leaves her until her iddah passes."},
+  {q:"What is the sunnah form of divorce?",opts:["One divorce without any specific conditions","Three divorces in three separate periods of purity","Three divorces in one sitting","Two divorces in two months"],ans:1,exp:"The sunnah form of divorce is that the woman whose marriage has been consummated is divorced thrice in three separate periods of purity."},
+  {q:"What is the innovated divorce (talaq al-bid'ah)?",opts:["Divorce during iddah","Three divorces in one statement, or three in one period of purity","Divorce by intention only","One divorce during menstruation"],ans:1,exp:"The innovated form is that one divorces her thrice in one statement, or thrice in one period of purity."},
+  {q:"What is the consequence of talaq al-bid'ah?",opts:["The divorce is void","The divorce is suspended","The divorce takes effect and she becomes ba'inah and he has sinned","The divorce requires qadi approval"],ans:2,exp:"The divorce takes effect and his wife becomes irrevocably divorced (ba'inah) from him, and he has been disobedient."},
+  {q:"The sunnah form of divorce has two subtypes. What are they?",opts:["Written and verbal","Sunnah according to time and sunnah according to number","Raja'i and ba'in","Minor and major sunnah"],ans:1,exp:"The sunnah form of divorce is of two types: 1. Sunnah according to time, 2. Sunnah according to the number of pronouncements."},
+  {q:"Sunnah according to time applies to which women?",opts:["Only unconsummated marriages","Only women who menstruate (consummated marriage)","All women regardless of consummation","Only slave women"],ans:1,exp:"Sunnah according to time is established only in respect of the woman with whom marriage has been consummated."},
+  {q:"For sunnah according to number, does consummation matter?",opts:["Yes, only consummated marriages apply","No — consummated and unconsummated are equal here","Only the unconsummated marriage applies","Only for free women"],ans:1,exp:"In the sunnah according to number, the woman with whom marriage has been consummated and the woman with whom it has not are both equal."},
+  {q:"For a woman who does not menstruate due to age, how is sunnah divorce done?",opts:["One divorce without any gap","One divorce, then one after each month passes (three total)","Three divorces in one sitting","Two divorces, one month apart"],ans:1,exp:"He should divorce her once. When a month passes, he divorces her again, and when a month passes again, he divorces her another time."},
+  {q:"According to Abu Hanifah and Abu Yusuf, how is a pregnant woman divorced according to sunnah?",opts:["One divorce only","Three divorces with a month gap between each","She cannot be divorced while pregnant","One divorce in each trimester"],ans:1,exp:"The divorce of a pregnant woman following sexual intercourse is allowed — three divorces with a gap of a month between each, according to Abu Hanifah and Abu Yusuf."},
+  {q:"If a man divorces his wife during her menstruation, what is the ruling?",opts:["The divorce is invalid","The divorce is effectual, but he is recommended to take her back","The divorce requires a judge to confirm","The divorce is disliked only"],ans:1,exp:"When the man divorces his wife during menstruation, the divorce is effectual. It is recommended however for him to take her back."},
+  {q:"Whose divorce does NOT take effect?",opts:["A slave with master's permission","A sane adult free man","A minor, insane or sleeping husband","A husband who is ill"],ans:2,exp:"Divorce is effectual from every husband who is sane and major. The divorce of a minor, insane or sleeping husband does not take effect."},
+  {q:"Can a slave's master pronounce divorce on the slave's wife?",opts:["Yes, the master has full authority","No — the divorce pronounced by the master against the wife of the slave does not take effect","Only in extreme circumstances","Yes, if the slave permits it"],ans:1,exp:"When a slave marries with the permission of his master and he pronounces divorce, the divorce takes effect. But the divorce pronounced by his master against the wife of the slave does not take effect."},
+  {q:"Muhammad ibn al-Hasan's position on divorcing a pregnant woman is:",opts:["She should be divorced three times","She should only be divorced once","She cannot be divorced while pregnant","Divorce is suspended until birth"],ans:1,exp:"Muhammad said that a pregnant woman should not be divorced according to the sunnah, but only once."},
+  {q:"In ahsan divorce, what must the husband do after pronouncing the single divorce?",opts:["Immediately consummate","Leave her until her iddah passes without revoking","Pronounce two more","Get the wali's confirmation"],ans:1,exp:"The best form of divorce is a single pronouncement in a period of purity without intercourse, then he leaves her until her iddah passes."}
+];
+
+ALL_QUESTIONS["sarih"] = [
+  {q:"What are the three words of explicit (sarih) divorce?",opts:["You are finished, you are separated, you are free","You are divorced, you are a divorced woman, I have divorced you","I leave you, I release you, you are gone","Talaq, ba'in, faskh"],ans:1,exp:"Explicit divorce is: 1. You are divorced, 2. You are a divorced woman, 3. I have divorced you."},
+  {q:"What type of divorce takes effect through sarih words?",opts:["Ba'in (irrevocable)","Raj'i (revocable)","Khul'","Faskh"],ans:1,exp:"Revocable divorce (talaq raj'i) takes effect by sarih words."},
+  {q:"Does using sarih words require intention (niyyah)?",opts:["Yes, intention is always needed","No — with sarih words, intention is not required","Yes, to determine the number of divorces","Only for one of the three words"],ans:1,exp:"Only one divorce takes place, even if he had intended more than that single divorce, and with these words, intention is not required."},
+  {q:"If a man says 'You are divorced' intending three divorces, how many take effect?",opts:["Three","Two","One","None"],ans:2,exp:"Only one divorce takes place, even if he had intended more than that single divorce."},
+  {q:"He says: 'Anti at-talaq' (You are the embodiment of divorce) with no intention. What takes effect?",opts:["Three divorces","One revocable divorce","One irrevocable divorce","No divorce"],ans:1,exp:"If he has no specific intention, then it is one revocable divorce."},
+  {q:"'Anti at-talaq' — he intends two divorces. What takes effect?",opts:["Two divorces","One only","Three divorces","None"],ans:1,exp:"If he had intended two pronouncements of divorce, only one takes effect."},
+  {q:"'Anti at-talaq' — he intends three divorces. What takes effect?",opts:["One","Two","Three","Depends on witnesses"],ans:2,exp:"If he intended three pronouncements of divorce by it, then all three apply."},
+  {q:"'Anti taliq at-talaq' (You are divorced with the divorce) with no intention. What is the ruling?",opts:["Two divorces","Three divorces","One revocable divorce","No divorce — needs niyyah"],ans:2,exp:"If he has no specific intention, then it is one revocable divorce."},
+  {q:"Are sarih words of divorce explicit or do they require interpretation?",opts:["They require interpretation","They are explicit — they take effect without interpretation or intention","They are metaphorical","They can be retracted immediately"],ans:1,exp:"Sarih means explicit — these words unambiguously refer to divorce and take immediate effect without requiring intention."},
+  {q:"What is the Arabic term for revocable divorce?",opts:["Talaq ba'in","Talaq raj'i","Talaq al-bid'ah","Talaq khul'"],ans:1,exp:"Talaq raj'i means revocable divorce — the husband retains the right to take the wife back during her iddah."},
+  {q:"Kināyah (implicit divorce) differs from sarih in that:",opts:["Kinayah uses clearer language","Kinayah is implicit and requires intention to take effect","Kinayah always results in three divorces","Kinayah is not mentioned in the Quduri"],ans:1,exp:"Sarih = explicit, no intention needed. Kinayah = implicit, requires intention. Our exam scope ends before kinayah."},
+  {q:"With the standard sarih words ('You are divorced'), what happens if he intends two or three?",opts:["Two or three take effect as intended","Only one takes effect regardless of intention","The divorce is void","The qadi decides"],ans:1,exp:"With the standard sarih words, only one divorce takes place even if he had intended more than that single divorce."}
+];
+
+ALL_QUESTIONS["bikr-thayyib"] = [
+  {q:"What does 'bikr' mean?",opts:["A widow","A divorced woman","A virgin who has not consummated a marriage","Any unmarried woman"],ans:2,exp:"Bikr refers to a virgin — a woman who has not previously consummated a marriage."},
+  {q:"What does 'thayyib' mean?",opts:["A divorced woman only","A previously-married woman who had consummated her marriage","An elderly woman","A widow only"],ans:1,exp:"Thayyib is a previously-married woman who had consummated her marriage."},
+  {q:"How does a bikr (virgin) give her consent?",opts:["She must speak clearly","Her silence, giggling, or crying without sound counts as permission","She must nod three times","Her wali consents on her behalf regardless"],ans:1,exp:"When the guardian seeks her permission and she remains silent, giggles or cries without making a sound, then that is deemed permission from her."},
+  {q:"How must a thayyib give her consent?",opts:["Silence is sufficient","She must give her consent by speaking","A nod is enough","The qadi consents for her"],ans:1,exp:"When someone seeks permission from a previously-married woman who had consummated her marriage, she must give her consent by speaking."},
+  {q:"If a woman's virginity is lost due to jumping, menstruation, or a wound, she is treated as:",opts:["A thayyib","A bikr","Neither — she needs a special ruling","An adult without guardian"],ans:1,exp:"When her virginity is lost due to jumping, menstruation, a wound or due to a long period of waiting, she is still under the ruling of being a virgin."},
+  {q:"If a woman's virginity is lost due to zina, what is Abu Hanifah's ruling?",opts:["She is treated as a thayyib","She is treated as a bikr","She loses all marriage rights","She must wait one year before marrying"],ans:1,exp:"If her virginity is lost due to zina, she is just like a virgin according to Abu Hanifah. The other two said she comes under the ruling of thayyib."},
+  {q:"Can a guardian compel a sane, major virgin to marry?",opts:["Yes, if she does not respond","No, this is not permitted","Yes, if the husband is of equal status","Only if she is an orphan"],ans:1,exp:"It is not permitted for the guardian to compel a sane, major virgin to marry."},
+  {q:"If a virgin refuses the proposed marriage, what must the guardian do?",opts:["He may proceed anyway","He should not give her in marriage","He can seek the qadi's permission","She may be compelled if she is under 21"],ans:1,exp:"If she refuses, then he should not give her in marriage."},
+  {q:"If a husband claims 'the proposal reached you and you stayed silent' and she says she refused, who is believed?",opts:["The husband","The wife, with no oath required","The wife must take an oath","Witnesses decide"],ans:1,exp:"The decisive statement is her statement and there is no oath to take from her. An oath is not taken about marriage, according to Abu Hanifah."},
+  {q:"Abu Hanifah says a free major sane woman can contract her own marriage. The other two imams say:",opts:["The same","A guardian is required","Only the qadi can conclude it","She needs two walis"],ans:1,exp:"Abu Yusuf and Muhammad said the marriage is not concluded in either case except with the permission of a guardian."}
+];
+
+ALL_QUESTIONS["misc-nikah"] = [
+  {q:"Is marriage permitted while in the state of ihram?",opts:["No, forbidden during ihram","Yes, permitted for men and women in ihram","Only for men, not women","Only after completing hajj"],ans:1,exp:"It is permitted for men and women in ihram to marry whilst in the state of ihram."},
+  {q:"If a woman accepts Islam and her husband remains a disbeliever, what happens?",opts:["The marriage continues until he refuses Islam","The judge offers him Islam; if he refuses, the judge declares separation","She must immediately leave him","The marriage is immediately void"],ans:1,exp:"The judge offers him to embrace Islam. If he accepts, she remains his wife; if he refuses, the judge declares separation."},
+  {q:"The separation when a disbeliever refuses Islam is categorised as:",opts:["Raj'i divorce","Ba'in divorce according to Abu Hanifah and Muhammad","Faskh (annulment), not divorce","Automatic void marriage"],ans:1,exp:"That is a final divorce (ba'in) according to Abu Hanifah and Muhammad. Abu Yusuf said it is a separation without divorce."},
+  {q:"When both spouses apostatise together, then return to Islam together, what happens?",opts:["They need a new nikah","They remain married","The qadi decides","New nikah required with new mahr"],ans:1,exp:"If both of the spouses become apostates together, then later accepted Islam together, they remain married."},
+  {q:"Can an apostate man marry a Muslim woman?",opts:["Yes, if she consents","No, it is not allowed","Only during his waiting period","Only with qadi permission"],ans:1,exp:"It is not allowed for an apostate man to marry a Muslim woman, an apostate woman, or a disbelieving woman."},
+  {q:"In time distribution between a free wife and a slave-wife, how is time split?",opts:["Equal time","Free wife gets two-thirds; slave-wife gets one-third","Free wife gets three-quarters","The husband chooses"],ans:1,exp:"If one of the two is a free woman and the other is a slave-woman, the free woman is entitled to two-thirds of the time and the slave-woman to one-third."},
+  {q:"When a slave-woman is married off by her master and then set free, what option does she have?",opts:["No option","An option to remain or leave the marriage, whether husband is free or a slave","Only if her husband is a slave","She must stay"],ans:1,exp:"When a slave-woman is married away by her master and then set free, she has an option, irrespective of whether her husband is a free man or a slave."},
+  {q:"If the husband is afflicted with insanity, leprosy or leucoderma, does the wife have an option according to Abu Hanifah?",opts:["Yes, immediately","No, she has no option","Yes, after the qadi rules","Only for leprosy and leucoderma"],ans:1,exp:"The wife has no option to discontinue the marriage according to Abu Hanifah and Abu Yusuf. Muhammad said she does have the option."},
+  {q:"If the husband is impotent, what does the hakim do?",opts:["Immediately declares separation","Issues him a deadline of one year; if potency returns she has no option; otherwise separation","Two-year deadline is given","Issues immediate faskh"],ans:1,exp:"When the husband is impotent, the hakim issues him a deadline of a year. If he gains potency within this period, she has no option; otherwise separation is declared if the wife demands it."},
+  {q:"The separation due to the husband's impotence is classified as:",opts:["Raj'i divorce","Faskh (annulment)","Ba'in divorce and she gets full mahr if he was in seclusion","Automatic void"],ans:2,exp:"This separation is a final divorce (ba'in), and she is entitled to the full dowry if the husband had been in seclusion with her."},
+  {q:"If the husband's genitals are amputated (majbub), the judge:",opts:["Gives him a year to prove otherwise","Declares separation immediately without giving him any time","Waits for the wife to request","Gives him one month"],ans:1,exp:"If his genitals are amputated, the judge declares separation between the two immediately and does not allow the husband any time."},
+  {q:"There is no distribution of time (apportionment) during:",opts:["Illness of one wife","The state of travel","Ramadan","Any period of fasting"],ans:1,exp:"They have no right to the apportionment of time and provision during the state of travel."},
+  {q:"When both spouses leave the enemy territory and come to the Muslims, what happens to their marriage?",opts:["They remain married","Separation by divorce takes place between the two","Only if they arrive together","It depends on who arrived first"],ans:1,exp:"When one of the spouses comes over to us Muslims from enemy territory as a Muslim, then separation by divorce (baynunah) occurs between the two."},
+  {q:"If both spouses are taken prisoner-of-war together, what happens to their marriage?",opts:["Separation occurs immediately","Separation by divorce takes place","Separation does NOT take place — they remain married","A qadi decides"],ans:2,exp:"If both of them are taken prisoners-of-war together, then separation by divorce does not take place."}
+];
+
+
+
+var FLASHCARDS = {
+  "Nikah Contract":[
+    {arabic:"الإِيجَابُ وَالقَبُولُ",q:"What are the two pillars of the nikah contract?",a:"Ijab (offer) and Qabul (acceptance), using statements in the past tense, or one past and one future tense."},
+    {arabic:"الشُّهُودُ",q:"How many witnesses are required and what are their conditions?",a:"Two free, major, sane Muslim males. Or one male and two females. They need not be upright."},
+    {arabic:"نِكَاحٌ · تَزْوِيجٌ · تَمْلِيكٌ · هِبَةٌ · صَدَقَةٌ",q:"Name the five words that validly constitute nikah.",a:"1. Nikah (marriage contract)\n2. Tazwij (marriage)\n3. Tamlik (ownership)\n4. Hibah (gift)\n5. Sadaqah (charity)"},
+    {arabic:"إِجَارَةٌ · إِعَارَةٌ · إِبَاحَةٌ",q:"Name the three words that do NOT constitute nikah.",a:"1. Ijarah (lease)\n2. I'arah (loan)\n3. Ibaah (permissibility)"},
+    {arabic:"المُتْعَةُ وَالمُوَقَّتُ",q:"What is the ruling on mut'ah and muwaqqat marriage?",a:"Both are void (batil). Any marriage stipulating a time limit is void."}
+  ],
+  "Mahramat Lineage":[
+    {arabic:"المُحَرَّمَاتُ بِالنَّسَبِ",q:"Name the seven categories of forever mahramat by nasab.",a:"1. Mothers (incl. grandmothers)\n2. Daughters (incl. granddaughters)\n3. Sisters\n4. Paternal aunts\n5. Maternal aunts\n6. Nieces through brother\n7. Nieces through sister"},
+    {arabic:"تَحْرِيمُ الجَمْعِ",q:"State the general rule for forbidden combinations.",a:"You cannot combine two women such that if either of them were male, it would be unlawful for that male to marry the other."},
+    {arabic:"الزِّنَا",q:"What is the effect of zina on marriage prohibitions?",a:"Whoever commits zina with a woman, her mother AND her daughter become forever forbidden to him in marriage."}
+  ],
+  "Mahramat Musaharah":[
+    {arabic:"حُرْمَةُ المُصَاهَرَةِ",q:"Name the four mahramat by musaharah (in-law relations).",a:"1. Wife's mother — forbidden regardless of consummation\n2. Wife's daughter — forbidden after consummating with mother\n3. Father's wife (step-mother)\n4. Son's wife (daughter-in-law)"},
+    {arabic:"أُمُّ الزَّوْجَةِ",q:"Is the mother-in-law forbidden before consummating with the wife?",a:"Yes — the mother of his wife is forbidden whether he has had sexual intercourse with her daughter or not."},
+    {arabic:"بِنْتُ الزَّوْجَةِ",q:"When does the step-daughter become forbidden?",a:"After he has had sexual intercourse with her mother — the step-daughter's location is irrelevant."}
+  ],
+  "Radah Suckling":[
+    {arabic:"مُدَّةُ الرَّضَاعِ",q:"Period of radah: Abu Hanifah vs the other two?",a:"Abu Hanifah: 30 months.\nAbu Yusuf and Muhammad: 2 years (24 months)."},
+    {arabic:"القَاعِدَةُ الكُلِّيَّةُ",q:"State the general rule of radah prohibition.",a:"Everyone forbidden by lineage is also forbidden by radah — with two exceptions: mother of foster sister (permitted), and sister of foster son (permitted)."},
+    {arabic:"لَبَنُ الفَحْلِ",q:"What is laban al-fahl and what prohibition does it cause?",a:"The milk caused by the husband's intercourse. The nursed infant becomes mahram to: the husband, his fathers, and his sons."},
+    {arabic:"خَلْطُ اللَّبَنِ",q:"Milk mixing rulings: water, food, medicine?",a:"With water: if milk predominant = prohibition. If water predominant = no prohibition.\nWith food: Abu Hanifah = no prohibition. Others = prohibition.\nWith medicine: if milk predominant = prohibition."},
+    {arabic:"شَهَادَةٌ",q:"What testimony establishes a suckling relationship?",a:"Two men, or one man and two women. Women's testimony alone is not accepted."}
+  ],
+  "Three Types of Talaq":[
+    {arabic:"أَحْسَنُ الطَّلَاقِ",q:"Describe the ahsan (best) form of divorce.",a:"1. One single divorce\n2. During a period of purity (tuhr)\n3. In which he had no intercourse\n4. Leave her until iddah ends without revoking."},
+    {arabic:"طَلَاقُ السُّنَّةِ",q:"Describe the sunnah form of divorce.",a:"The consummated wife is divorced three times across three separate periods of purity (one divorce per period)."},
+    {arabic:"طَلَاقُ البِدْعَةِ",q:"What is talaq al-bid'ah and its ruling?",a:"Three divorces in one statement OR three in one period of purity. Sinful, but the divorce takes effect and she becomes ba'inah."},
+    {arabic:"السُّنَّةُ زَمَاناً وَعَدَداً",q:"Two subtypes of talaq al-sunnah?",a:"1. Sunnah according to TIME — requires purity, no intercourse, only for consummated marriages.\n2. Sunnah according to NUMBER — three pronouncements; applies to all."}
+  ],
+  "Explicit Divorce":[
+    {arabic:"أَلْفَاظُ الصَّرِيحِ",q:"Name the three explicit (sarih) words of divorce.",a:"1. Anti taliq — You are divorced\n2. Anti mutallaqa — You are a divorced woman\n3. Tallaqtuki — I have divorced you"},
+    {arabic:"النِّيَّةُ",q:"Is intention (niyyah) needed for sarih divorce?",a:"No. With explicit words, intention is not required. Only one divorce takes effect even if he intended more."},
+    {arabic:"أَنْتِ الطَّلَاقُ",q:"'Anti at-talaq' — what is the ruling based on intention?",a:"No intention = 1 raj'i divorce.\nIntends 2 = only 1 takes effect.\nIntends 3 = all 3 take effect."},
+    {arabic:"الطَّلَاقُ الرَّجْعِيُّ",q:"What type of divorce results from sarih words?",a:"Talaq raj'i — revocable divorce. The husband can take her back during the iddah period."}
+  ],
+  "Mahr Dowry":[
+    {arabic:"أَقَلُّ المَهْرِ",q:"What is the minimum mahr?",a:"Ten dirhams. If less is specified, she is owed ten dirhams."},
+    {arabic:"مَهْرُ المِثْلِ",q:"How is mahr al-mithl determined?",a:"By comparing to her sisters, paternal aunts, and daughters of her paternal uncle — equal in age, beauty, wealth, intellect, religion, lineage, land and epoch."},
+    {arabic:"الخَلْوَةُ الفَاسِدَةُ",q:"Name the four situations of invalid seclusion.",a:"1. Either is ill\n2. Fasting in Ramadan\n3. In ihram for hajj or umrah\n4. She is menstruating"},
+    {arabic:"المُتْعَةُ",q:"Who is NOT entitled to a consolation gift (mut'ah)?",a:"The only woman not entitled is she who is divorced before consummation AND without any specified mahr."}
+  ],
+  "Wali and Kafaah":[
+    {arabic:"الوَلِيُّ",q:"Who constitutes the wali in marriage?",a:"The asabah — agnatic/consanguine male relatives."},
+    {arabic:"الغَيْبَةُ المُنْقَطِعَةُ",q:"Define ghaybah munqati'ah.",a:"Being in a city which convoys do not reach except once a year."},
+    {arabic:"الكَفَاءَةُ",q:"What four factors constitute kafaah?",a:"1. Lineage (nasab)\n2. Religion (din)\n3. Wealth (ability to pay mahr and nafaqah)\n4. Profession/skills"},
+    {arabic:"حَقُّ الاعْتِرَاضِ",q:"When can guardians object to a woman's marriage?",a:"If she marries someone not her kufu' (equal), OR if she reduces her mahr below mahr al-mithl."}
+  ]
+};
+
+
+
+var BOOK_SECTIONS = [
+  {id:"nikah-contract",title:"Nikah: The Marriage Contract",arabic:"النِّكَاحُ",text:"The marriage [contract] is concluded with [an] offer and acceptance, by [using] two statements which express the past [tense], or one of the two [statements] expresses the past [tense] and the other [expresses] the future [tense], for example, one says, \"Marry [her to] me,\" and [the other] says, \"I have married [her to] you.\"\n\nThe marriage of Muslims is not concluded except in the presence of two male witnesses [who are] free, major, sane Muslims, or one man and two women, be they upright or not, or [whether] they have been punished [a hadd punishment] for qadhf.\n\nIf a Muslim male marries a woman of the People of the Book (dhimmiyyah) with the witnessing made by two dhimmis, it is permitted, according to Abu Hanifah and Abu Yusuf. Muhammad said that the marriage is not permitted unless one makes two male Muslim witnesses."},
+  {id:"mahramat",title:"Prohibited Categories of Women (Mahramat)",arabic:"المُحَرَّمَاتُ",text:"It is not lawful for a man to marry his:\n1. Mother\n2. Paternal and maternal grandmothers\n3. Daughter\n4. The daughter of his child howsoever low\n5. Sister\n6. The daughters of his sister\n7. Paternal aunt\n8. Maternal aunt\n9. The daughters of his brother\n10. The mother of his wife — whether or not he has had sexual intercourse with the wife's daughter\n11. The daughter of his wife with whom he has had sexual intercourse\n12. The wife of his father\n13. The wives of his grandfathers\n14. The wife of his son\n15. The wives of his grandsons\n16. His foster mother who breastfed him\n17. His foster sister\n\nOne is not to combine two sisters by marriage, nor in sexual intercourse by lawful ownership.\nOne is not to combine a woman with her paternal aunt, maternal aunt, the daughter of her sister or the daughter of her brother.\nOne is not to combine two women in such a way that if either of the two was a man, it would not be permitted for him to marry the other.\n\nThere is no objection for someone to combine a woman with the daughter of a husband she had before.\n\nWhoever commits unlawful sexual intercourse (zina) with a woman, her mother and her daughter are forbidden to him in marriage.\n\nWhen a man divorces his wife with a final divorce (talaq ba'in), he is not permitted to marry her sister until her waiting period ('iddah) elapses.\n\nIt is not permitted for a master to marry his own slave-woman, nor for a free woman to marry her own slave."},
+  {id:"non-muslim",title:"Marriage to Non-Muslim Women",arabic:"نِكَاحُ غَيْرِ المُسْلِمَاتِ",text:"Marriage to women of the People of the Book (kitabiyyat) is allowed, but marriage to Magian women is not permitted, nor is marriage permitted to idol-worshipping women.\n\nMarriage to Sabian women is permitted if they believe in a prophet and recognise a divinely revealed book. If they worship the stars and have no divinely revealed book, marriage to them is not permitted.\n\nIt is permitted for men and women in ihram to marry whilst in the state of ihram."},
+  {id:"bikr-thayyib",title:"Virgins (Bikr) and Previously-Married Women (Thayyib)",arabic:"البِكْرُ وَالثَّيِّبُ",text:"The marriage of a free, major, sane woman is concluded with her consent, even though a guardian does not conclude it for her, according to Abu Hanifah, be she a virgin (bikr) or a previously-married woman (thayyib). The other two said it is not concluded except with the permission of a guardian.\n\nIt is not permitted for the guardian to compel a sane, major virgin to marry. When the guardian seeks her permission and she remains silent, giggles or cries without making a sound, then that is deemed permission from her, but if she refuses, then he should not give her in marriage.\n\nWhen someone seeks permission from a thayyib (previously-married woman), she must give her consent by speaking.\n\nWhen her virginity is lost due to jumping, menstruation, a wound or due to a long period of waiting, she is still under the ruling of being a virgin.\n\nIf her virginity is lost due to zina, she is just like a virgin according to Abu Hanifah, but the other two said she comes under the ruling of the thayyib."},
+  {id:"words-nikah",title:"Words that Constitute Nikah",arabic:"أَلْفَاظُ النِّكَاحِ",text:"The marriage contract is concluded with the words: nikah (marriage contract), tazwij (marriage), tamlik (ownership), hibah (gift) and sadaqah (charity).\n\nIt is not concluded with the words: ijarah (lease), i'arah (loan) or ibaah (permissibility).\n\nThe marriage of a minor boy and of a minor girl is permitted when the guardian gives them in marriage.\n\nTemporary marriage (mut'ah) and marriage of a set duration (muwaqqat) are void."},
+  {id:"wali",title:"Guardian (Wali)",arabic:"الوَلِيُّ",text:"The guardian in marriage is the asabah (consanguine relatives).\n\nIf the father or grandfather marries them off, there is no option for them after attaining the age of majority. But if someone other than the father or grandfather marries them off, each of the two has an option: they may remain in the marriage or repudiate it.\n\nThere is no right of guardianship for a slave, minor, the insane, nor for the non-Muslim (kafir) over a Muslim woman.\n\nAbu Hanifah said it is permitted for non-male relatives to give away in marriage, such as a sister, mother and maternal aunt.\n\nWhen the closest guardian is absent with disconnected absence, the next closest relative may give her away in marriage.\n\nDisconnected absence (ghaybah munqati'ah) is when one is in a city which convoys do not reach except once a year."},
+  {id:"kafaah",title:"Suitability (Kafaah)",arabic:"الكَفَاءَةُ",text:"Suitability in marriage is to be reckoned with. If a woman marries someone without equal status, the guardians may seek separation.\n\nSuitability is taken into account regarding lineage, religion and wealth — that he possess the mahr and nafaqah — and also regarding skills.\n\nWhen a woman marries and reduces something from mahr al-mithl, the guardians may oppose her until the customary dowry is given complete or the husband is separated from her.\n\nWhen a father gives his minor daughter in marriage and reduces mahr al-mithl, that is permitted for him and the grandfather. That is not allowed for anyone else."},
+  {id:"mahr",title:"Dowry (Mahr)",arabic:"المَهْرُ",text:"The minimum amount of dowry is ten dirhams. If someone specifies less than ten dirhams, she has ten dirhams.\n\nWhoever specifies ten dirhams or more: that amount is due if he consummates the marriage or dies leaving her as his widow. If he divorces her before consummation or seclusion, she is entitled to half.\n\nIf he marries her without specifying the dowry: she is entitled to mahr al-mithl upon consummation or death. If he divorces her before intercourse or seclusion, she is entitled to a consolation gift (mut'ah) — three garments: a shirt, a head-covering, and a large outer wrapper.\n\nIf a Muslim marries her for wine or swine, the marriage contract is permitted, but she is entitled to mahr al-mithl.\n\nA consolation gift is recommended for every divorcee, except the one divorced before consummation without any specified mahr.\n\nTemporary marriage (mut'ah) and marriage of a set duration (muwaqqat) are void."},
+  {id:"rada",title:"Radah — Suckling",arabic:"الرَّضَاعُ",text:"A little suckling or a lot, if it occurs during the period of breastfeeding, prohibition is attached to it.\n\nAccording to Abu Hanifah, the period for suckling is thirty months. According to Abu Yusuf and Muhammad, it is two years.\n\nWhen the period for suckling elapses, the ruling of prohibition is not attached to the suckling.\n\nEvery person becomes prohibited for marriage due to suckling who is prohibited due to lineage — with two exceptions:\n- The mother of his sister through suckling: permitted to marry (unlike biological sister's mother)\n- The sister of his son-through-suckling: permitted to marry (unlike sister of biological son)\n\nIt is not permitted for someone to marry the wife of his son-through-suckling, just as it is not permitted to marry the wife of his biological son.\n\nProhibition is also attached to laban al-fahl (milk of the stallion) — when a woman nurses a female infant, this infant becomes prohibited to the husband, to his fathers and his sons, and the husband becomes a father to the nursling.\n\nIt is permitted for a man to marry the sister of his brother-through-suckling.\n\nEvery two infants who came together on the breast of one woman are not permitted to marry each other.\n\nIt is not permitted for the woman who was suckled to marry any male child of the woman who suckled her.\n\nThe male who has been suckled is not to marry the sister of the husband of the woman who nursed him — she is his paternal foster aunt.\n\nMilk mixing rulings:\n- With water: milk predominant = prohibition; water predominant = no prohibition.\n- With food: Abu Hanifah = no prohibition even if milk predominant; others = prohibition.\n- With medicine: milk predominant = prohibition.\n- After her death: prohibition is attached.\n- Male milk: no prohibition.\n- Animal milk: no suckling relationship.\n\nIf a man marries a minor girl and adult woman, and the adult breastfeeds the minor girl after the marriage, both become prohibited to the husband.\n\nThe testimony of women in the case of suckling is not accepted individually; it is only reliably established with the testimony of two men, or one man and two women."},
+  {id:"talaq-types",title:"Talaq — Kinds of Divorce",arabic:"أَقْسَامُ الطَّلَاقِ",text:"Divorce is of three types:\n1. The best form of divorce (ahsan al-talaq)\n2. Sunnah form of divorce (talaq al-sunnah)\n3. Innovated divorce (talaq al-bid'ah)\n\nThe best form: a single pronouncement during a period of purity in which he did not have sexual intercourse with her, then he leaves her until her iddah passes.\n\nThe sunnah form: the consummated wife is divorced thrice in three separate periods of purity.\n\nThe innovated form: three divorces in one statement, or three in one period of purity. The divorce takes effect and she becomes ba'inah, but he has been disobedient.\n\nThe sunnah form is of two types:\n1. Sunnah according to time — only for consummated marriages; divorce during purity with no intercourse.\n2. Sunnah according to number — three pronouncements; applies to both consummated and unconsummated.\n\nFor a woman who does not menstruate (young or old): divorce her once, then once per month (three total).\n\nDivorce is effectual from every husband who is sane and major. The divorce of a minor, insane or sleeping husband does not take effect."},
+  {id:"sarih",title:"Explicit Divorce (Sarih)",arabic:"الطَّلَاقُ الصَّرِيحُ",text:"Divorce is of two kinds:\n1. Explicit (sarih)\n2. Implicit (kinayah)\n\nExplicit divorce uses the words:\n1. \"You are divorced\" (Anti taliq)\n2. \"You are a divorced woman\" (Anti mutallaqa)\n3. \"I have divorced you\" (Tallaqtuki)\n\nRevocable divorce (talaq raj'i) takes effect by these words.\n\nOnly one divorce takes place even if he intended more, and with these words intention is not required.\n\nHis saying \"Anti at-talaq\" (You are the embodiment of divorce):\n- No intention = one revocable divorce\n- Intends two = only one takes effect\n- Intends three = all three take effect\n\n[Our exam scope ends here — before Kinayah]"}
+];
+
+
+
+
+var REELS = [
+  {id:1, ch:"Nikah Contract", topic:"Marriage Contract", title:"What Makes a Nikah Valid?",
+   body:"A nikah requires two things: **Ijab** (offer) and **Qabul** (acceptance).\n\nBoth must use the past tense — for example, \"Marry her to me\" followed by \"I have married her to you.\"\n\nTwo witnesses must be present: two free, adult, sane Muslim males, or one male and two females."},
+  {id:2, ch:"Nikah Contract", topic:"Witnesses", title:"Who Can Witness a Nikah?",
+   body:"The witnesses must be **free, adult, sane Muslims** — but they need not be upright (adil).\n\nEven those who have committed hadd offences can serve as valid witnesses for a nikah.\n\nThis shows that the validity of the contract is separate from the character of its witnesses."},
+  {id:3, ch:"Words of Nikah", topic:"Valid Words", title:"Five Words That Create a Marriage",
+   body:"Only five Arabic words validly constitute a nikah:\n\n**Nikah** · **Tazwij** · **Tamlik** · **Hibah** · **Sadaqah**\n\nFor the last three, the mahr must be specified — otherwise mahr al-mithl becomes due. Words of sale or hire do not constitute nikah."},
+  {id:4, ch:"Nikah Contract", topic:"Joking in Nikah", title:"A Joke That Becomes a Marriage",
+   body:"The Prophet said: Three things are serious even if done in jest: **nikah, talaq**, and taking back a wife.\n\nThis means if a man says I marry you sarcastically, the nikah is still legally valid. The law looks at the words, not the internal state."},
+  {id:5, ch:"Mahramat", topic:"Permanent Prohibitions", title:"The Three Categories of Mahramat",
+   body:"Women permanently prohibited for marriage fall into three categories:\n\n**Nasab** (blood): mothers, daughters, sisters, aunts, nieces\n\n**Rada** (suckling): milk-mothers, milk-sisters\n\n**Musaharah** (in-law): wife's mother, son's wife, father's wife"},
+  {id:6, ch:"Mahramat", topic:"Two Sisters", title:"You Cannot Marry Two Sisters",
+   body:"A man may not simultaneously hold two sisters as wives in his nikah.\n\nThe same rule applies to a woman and her paternal aunt, or a woman and her maternal aunt — they cannot be co-wives at the same time.\n\nThis is based on the Quranic verse: and that you combine two sisters in marriage."},
+  {id:7, ch:"Mahramat", topic:"Zina and Prohibition", title:"Abu Hanifah's Unique Position on Zina",
+   body:"Imam Abu Hanifah holds that **zina creates the same in-law prohibitions** as a valid marriage (musaharah).\n\nSo if a man commits zina with a woman, her mother and daughter become permanently forbidden to him.\n\nThe other three Imams disagree — they say zina creates no such prohibition."},
+  {id:8, ch:"Bikr and Thayyib", topic:"Consent", title:"Silence Is Consent — For a Virgin",
+   body:"A **bikr** (virgin) gives consent through silence. If her wali proposes on her behalf and she stays quiet, this is legally valid consent.\n\nA **thayyib** (previously married woman) must give **explicit verbal consent** — her silence is not enough.\n\nThe Prophet said: A virgin is consulted — and her permission is her silence."},
+  {id:9, ch:"Wali and Kafaah", topic:"Compatibility", title:"The Six Criteria of Kafaah",
+   body:"Kafaah (compatibility) is assessed by six criteria in Hanafi fiqh:\n\n**Nasab** · **Islam** · **Profession** · **Freedom** · **Wealth** · **Piety**\n\nIf a woman marries someone not her equal in kafaah, her wali may seek annulment from the court."},
+  {id:10, ch:"Wali and Kafaah", topic:"Wali Rights", title:"Can a Woman Marry Without a Wali?",
+   body:"In the **Hanafi school**: yes, an adult sane woman can conduct her own nikah.\n\nHowever, if the man is not her equal (kufu), the wali has the right to go to the judge to dissolve the marriage.\n\nThis differs from the Shafii and Hanbali schools, where a wali is always required."},
+  {id:11, ch:"Mahr", topic:"Minimum Mahr", title:"Ten Dirhams — The Minimum Mahr",
+   body:"The minimum mahr in the Hanafi school is **ten dirhams** of silver — or its monetary equivalent.\n\nIf a couple agrees on less, the contract is valid but ten dirhams become automatically due.\n\nThere is no upper limit on mahr — the Prophet said the best mahr is what is easiest."},
+  {id:12, ch:"Mahr", topic:"Mahr al-Mithl", title:"What Is Mahr al-Mithl?",
+   body:"Mahr al-mithl is the **proper dower** — the amount given to women of similar status from the bride's family (paternal side).\n\nIt applies when no mahr was agreed, or the agreed mahr is invalid.\n\nFactors include: age, beauty, knowledge, family status, and the era."},
+  {id:13, ch:"Mahr", topic:"Full Mahr Due", title:"When Does the Full Mahr Become Obligatory?",
+   body:"The full mahr is due upon any one of three events:\n\n**1.** Consummation of the marriage (dukhul)\n**2.** Valid seclusion (khalwah sahihah) — even without consummation\n**3.** Death of either spouse\n\nHalf the mahr is due upon divorce before consummation."},
+  {id:14, ch:"Rada", topic:"Suckling", title:"One Sip of Milk — A Lifetime of Prohibition",
+   body:"In the Hanafi school, **any amount** of suckling within the first two years establishes the milk relationship — even a single feeding.\n\nThis creates the same prohibitions as blood lineage between the child and the milk-mother's family.\n\nThe Shafii school requires five distinct feedings."},
+  {id:15, ch:"Rada", topic:"Age Limit", title:"Suckling After Two Years",
+   body:"The **suckling period** is the first two lunar years of a child's life.\n\nSuckling that occurs **after** this period does not create any hurma (prohibition) in the Hanafi school.\n\nAllah says: Mothers suckle their children for two complete years, for whoever wishes to complete the suckling. (Quran 2:233)"},
+  {id:16, ch:"Talaq Types", topic:"Revocable Talaq", title:"Talaq Raj'i — The Door Is Still Open",
+   body:"After the first or second talaq, the husband may **take his wife back** during her iddah without a new contract — this is talaq raj'i.\n\nHe simply says I have taken her back, or resumes cohabitation.\n\nAfter the iddah expires without ruju, a new nikah is required."},
+  {id:17, ch:"Talaq Types", topic:"Triple Talaq", title:"Three Talaqs — The Point of No Return",
+   body:"Triple talaq (talaq mughallazah) is **irrevocable and permanent** — the couple cannot remarry each other.\n\nThe only exception: if the woman **genuinely** marries another man, that marriage is consummated, and that husband then divorces her — then the first husband may remarry her.\n\nContrivance (tahlil) for this purpose is explicitly cursed in hadith."},
+  {id:18, ch:"Talaq Types", topic:"Best Talaq", title:"Talaq Ahsan — The Proper Way to Divorce",
+   body:"**Talaq Ahsan** (most preferred): one pronouncement of talaq in a clean period, then leaving her until the iddah expires.\n\n**Talaq Hasan**: three pronouncements in three separate clean periods.\n\n**Talaq Bid'i**: three at once, or during menstruation — sinful, but legally effective."},
+  {id:19, ch:"Sarih Talaq", topic:"Explicit Divorce", title:"Sarih vs Kinayah Talaq",
+   body:"**Sarih** (explicit) words of divorce — like You are divorced — take effect immediately. No intention is required.\n\n**Kinayah** (implicit) words — like You are free or Go home — only create talaq if the husband **intended** divorce.\n\nIn both cases, once the words are uttered with effect, talaq has occurred."},
+  {id:20, ch:"Miscellaneous", topic:"Ila", title:"Ila' — The Vow of Abstention",
+   body:"**Ila** is when a man takes an oath to abstain from his wife for four months or more.\n\nAfter four months pass, if he has not returned to her, the qadi may pronounce **talaq ba'in** on his behalf.\n\nThis prevents a wife being left in a state of limbo — neither properly married nor divorced."},
+  {id:21, ch:"Miscellaneous", topic:"Zihar", title:"Zihar — An Ancient Sin with a Heavy Kaffarah",
+   body:"**Zihar** is when a man says to his wife: You are to me like my mother's back.\n\nThis was a form of divorce in pre-Islamic Arabia. Islam abolished the divorce effect but imposed a **kaffarah**:\n\n1. Free a slave, OR 2. Fast two consecutive months, OR 3. Feed sixty poor people — all **before** resuming relations."},
+  {id:22, ch:"Miscellaneous", topic:"Lian", title:"Li'an — Oath-Cursing Between Spouses",
+   body:"**Lian** occurs when a husband accuses his wife of zina without four witnesses.\n\nBoth parties swear four oaths and invoke Allah's curse/wrath on the one who is lying.\n\nThe result: **permanent separation**, the hadd is waived, and the child is disowned from the father if paternity was denied."},
+  {id:23, ch:"Miscellaneous", topic:"Iddah", title:"The Wife's Iddah After Divorce",
+   body:"A divorced woman who menstruates must observe **three complete clean periods** (tuhr, in the Hanafi school).\n\nA widow observes **four months and ten days** regardless of consummation.\n\nIf she is pregnant, her iddah ends upon delivery — even if this is longer than four months and ten days."},
+  {id:24, ch:"Mahramat", topic:"Four Wives", title:"The Limit of Four Wives",
+   body:"A free Muslim man may have **up to four wives simultaneously** — but only if he can treat them with **justice** in housing, time, and provision.\n\nIf the four remain his wives, a fifth marriage contract is invalid. He must divorce one before marrying another.\n\nAllah says: then marry what seems good to you — two, three, or four. (Quran 4:3)"},
+  {id:25, ch:"Non-Muslim Women", topic:"Inter-faith Marriage", title:"Muslim Men and Women of the Book",
+   body:"A Muslim man **may** marry a free Jewish or Christian woman (dhimmiyyah) — this is explicitly permitted in the Quran.\n\nHowever, a Muslim woman **may never** marry a non-Muslim man. This prohibition has **scholarly consensus** (ijma) behind it.\n\nMany scholars discourage Muslim men from marrying non-Muslim women in non-Muslim lands."},
+];
+
+var QA_DATA = [
+  {chapter:"Nikah Contract", q:"What are the two pillars of a valid nikah contract?", a:"Ijab (offer) and Qabul (acceptance), using statements in the past tense, or one past and one future tense. The second person must not delay acceptance."},
+  {chapter:"Nikah Contract", q:"How many witnesses are required for a valid nikah?", a:"Two free, sane, adult Muslim males — or one male and two females. They need not be upright (adil); witnesses who have committed hadd offences are also acceptable."},
+  {chapter:"Nikah Contract", q:"What words are valid for concluding a nikah?", a:"Five words: Nikah, Tazwij, Tamlik, Hibah, and Sadaqah — the latter three require specification of the mahr to be valid."},
+  {chapter:"Nikah Contract", q:"Can a nikah be conducted by correspondence or message?", a:"Yes. If a man sends a written proposal, the woman may read it aloud in front of two witnesses and accept — the nikah is valid."},
+  {chapter:"Nikah Contract", q:"Is a nikah valid contracted in jest (hazl)?", a:"Yes. A nikah contracted in jest is still legally valid and binding, unlike other contracts. This is based on the hadith: 'Three things are serious even if done in jest.'"},
+  {chapter:"Words of Nikah", q:"What conditions make the word 'Hibah' (gift) valid for nikah?", a:"The mahr must be specified in the contract. If not, the nikah is valid but the mahr al-mithl becomes obligatory."},
+  {chapter:"Words of Nikah", q:"Can a nikah be contracted using the word for sale (bay')?", a:"No. The words bay' (sale), ijarah (hire), and similar transactional words do not constitute a valid nikah."},
+  {chapter:"Words of Nikah", q:"What is meant by 'past tense' in the nikah contract?", a:"Both offer and acceptance must use completed-action verbs — e.g., I gave and I accepted. This conveys certainty and definitiveness of the agreement."},
+  {chapter:"Mahramat", q:"Name the three categories of permanently prohibited women (mahramat mu'abbad).", a:"1. Lineage (nasab): mothers, daughters, sisters, aunts, nieces. 2. Rada' (suckling): milk-mothers and milk-sisters. 3. Musaharah (in-laws): wife's mother, son's wife, father's wife."},
+  {chapter:"Mahramat", q:"What is the rule regarding marrying two sisters simultaneously?", a:"Forbidden. A man may not have two sisters as wives at the same time. The same applies to a woman and her paternal or maternal aunt."},
+  {chapter:"Mahramat", q:"Does zina create the same prohibitions as a valid marriage (musaharah)?", a:"According to Imam Abu Hanifah: yes. Zina with a woman prohibits her mother and daughter to the man. The other Imams disagree."},
+  {chapter:"Mahramat", q:"How many free women may a man marry simultaneously?", a:"Up to four free women at any one time, provided he can treat them with justice. Marrying a fifth while the four marriage contracts remain is invalid."},
+  {chapter:"Non-Muslim Women", q:"Can a Muslim man marry a Jewish or Christian woman (dhimmiyyah)?", a:"Yes, according to the majority view. A Muslim man may marry a free woman from the People of the Book. However, many scholars discourage it, especially in non-Muslim lands."},
+  {chapter:"Non-Muslim Women", q:"Can a Muslim man marry a Zoroastrian (Majusi) woman?", a:"No. The Hanafi position is that Zoroastrian women are not permissible for Muslim men, as their scripture is not recognised as a surviving revealed book."},
+  {chapter:"Non-Muslim Women", q:"Can a Muslim woman marry a non-Muslim man?", a:"No. Absolutely forbidden. A Muslim woman may only marry a Muslim man. There is scholarly consensus (ijma') on this prohibition."},
+  {chapter:"Bikr & Thayyib", q:"What is the difference between a bikr and a thayyib in terms of wali consent?", a:"A bikr (virgin) requires her wali's consent; her silence counts as consent. A thayyib (previously married) must give explicit verbal consent; her wali cannot act without it."},
+  {chapter:"Bikr & Thayyib", q:"If a bikr is given in marriage without her consent, is it valid?", a:"Yes — her silence is taken as consent. But if she explicitly objects, the wali may not proceed. The exception is the father or paternal grandfather who can give a minor bikr in marriage."},
+  {chapter:"Bikr & Thayyib", q:"Who can give a minor girl in marriage?", a:"Only the father or paternal grandfather. Other awliya' (guardians) cannot. When she reaches maturity, she has the option (khiyar al-bulugh) to confirm or annul the marriage."},
+  {chapter:"Wali & Kafaah", q:"What are the six criteria of kafaah (compatibility) in Hanafi fiqh?", a:"1. Lineage (nasab). 2. Islam (length in the faith). 3. Profession (hirfah). 4. Freedom (hurriyyah). 5. Wealth/financial ability (mal). 6. Piety (diyanah) — though some scholars exclude this."},
+  {chapter:"Wali & Kafaah", q:"If a woman marries without a wali but with proper witnesses, is the marriage valid?", a:"According to the Hanafi school: yes, if she is an adult and sane. However, the wali has the right to object if the man is not a kufu' (equal/compatible match)."},
+  {chapter:"Wali & Kafaah", q:"What happens if the wali refuses to give a woman in marriage without a valid reason?", a:"The judge (qadi) becomes her wali and may conduct the marriage on her behalf, preventing undue harm."},
+  {chapter:"Mahr", q:"What is the minimum mahr in the Hanafi school?", a:"Ten dirhams of silver, or its equivalent in value. Anything agreed below this amount defaults to ten dirhams being owed."},
+  {chapter:"Mahr", q:"What is mahr al-mithl?", a:"The 'proper dower' — the amount customarily given to women of similar status from her family. It is used when no mahr was specified or when the specified mahr is invalid."},
+  {chapter:"Mahr", q:"When does the full mahr become obligatory?", a:"Upon consummation of the marriage (dukhul), or upon valid khalwah (seclusion), or upon the husband's death — whichever comes first."},
+  {chapter:"Mahr", q:"If the husband dies before consummation and no mahr was specified, what is owed?", a:"Mahr al-mithl becomes obligatory. The wife also inherits, and must observe iddah of four months and ten days."},
+  {chapter:"Mahr", q:"Can the wife waive her mahr?", a:"Yes, if she is an adult and sane. A wife may forgive all or part of her mahr voluntarily. This waiver is legally binding."},
+  {chapter:"Rada' (Suckling)", q:"How many suckling instances establish the milk relationship (hurmat al-rada') in the Hanafi school?", a:"Any amount of suckling, even a single feeding, establishes the prohibition — provided it occurs within the first two years (the suckling period)."},
+  {chapter:"Rada' (Suckling)", q:"What relationships does rada' create that affect marriage?", a:"It creates the same prohibitions as nasab (blood lineage) between the child and the milk-mother's family — the milk-mother, her husband, and all their descendants."},
+  {chapter:"Rada' (Suckling)", q:"Does rada' established after two years of age create legal prohibition?", a:"No. Suckling after two lunar years does not establish any hurma (prohibition) in the Hanafi school, as the suckling period has ended."},
+  {chapter:"Talaq Types", q:"What are the three types of talaq in terms of the number of pronouncements?", a:"1. Ahsan (best): one pronouncement in a clean period, then leaving until iddah expires. 2. Hasan (good): three pronouncements in three consecutive clean periods. 3. Bid'i (innovated): three at once or during menstruation — sinful but effective."},
+  {chapter:"Talaq Types", q:"What is talaq raj\u02bci and what are its effects?", a:"Revocable divorce (after 1st or 2nd pronouncement). The husband may take the wife back without a new contract during the iddah. After iddah, a new nikah is required."},
+  {chapter:"Talaq Types", q:"What is talaq ba'in and how does it differ from talaq raj\u02bci?", a:"Irrevocable divorce. The husband cannot return to the wife during iddah without a new nikah contract. Triple talaq (talaq mughallazah) requires a new marriage to a different man (tahlil) before they can remarry."},
+  {chapter:"Talaq Types", q:"Is talaq effective if pronounced under duress (ikrah)?", a:"According to the Hanafi school: yes, talaq under duress is still legally effective, though the person is sinful. This differs from the Hanbali view."},
+  {chapter:"Sarih Talaq", q:"What is sarih (explicit) talaq?", a:"Clear, unambiguous words of divorce such as 'You are divorced' (anti taliq) or 'I divorce you.' These take effect immediately without any intention (niyyah) being required."},
+  {chapter:"Sarih Talaq", q:"What is kinayah (implicit) talaq and what does it require?", a:"Indirect words that can mean divorce or something else — e.g., You are free or Go to your family. These require the husband's intention for talaq to take effect."},
+  {chapter:"Sarih Talaq", q:"If a man says 'You are divorced three times,' how many talaqs occur?", a:"Three talaqs occur, making the talaq mughallazah (irrevocable). She cannot return to him until after she has been married to and divorced from another man (tahlil)."},
+  {chapter:"Miscellaneous", q:"What is ila' and what are its rulings?", a:"An oath by the husband to abstain from his wife for four months or more. If he does not return to her after four months, the qadi may pronounce talaq ba'in on his behalf."},
+  {chapter:"Miscellaneous", q:"What is zihar and what is its kaffarah?", a:"Zihar is comparing the wife's back to that of a mahram. The kaffarah is: freeing a slave, or fasting two consecutive months, or feeding sixty poor people — before resuming marital relations."},
+  {chapter:"Miscellaneous", q:"What is li'an and when is it used?", a:"Li'an is mutual oath-cursing between spouses when a husband accuses his wife of zina without four witnesses. Both swear four oaths and invoke Allah's curse/wrath. This causes permanent separation and negates the hadd punishment."},
+  {chapter:"Miscellaneous", q:"What is the iddah period for a divorced woman who menstruates?", a:"Three complete menstrual cycles (quru\u02bc). In the Hanafi school, quru\u02bc means clean periods (tuhr), not menstruation itself."},
+  {chapter:"Miscellaneous", q:"What is the iddah for a widow?", a:"Four months and ten days, regardless of whether the marriage was consummated. If she is pregnant, the iddah ends upon delivery, whichever is longer."},
+];
+
+var EXAM_QUESTIONS = [];
+ALL_QUESTIONS["nikah-contract"].forEach(function(q){EXAM_QUESTIONS.push(q);});
+ALL_QUESTIONS["mahramat"].forEach(function(q){EXAM_QUESTIONS.push(q);});
+ALL_QUESTIONS["rada"].forEach(function(q){EXAM_QUESTIONS.push(q);});
+ALL_QUESTIONS["talaq-types"].forEach(function(q){EXAM_QUESTIONS.push(q);});
+
+var MEGA_QUESTIONS = [];
+Object.keys(ALL_QUESTIONS).forEach(function(k){
+  ALL_QUESTIONS[k].forEach(function(q){MEGA_QUESTIONS.push(q);});
+});
+
+// =================== STATE ===================
+var currentUser = "";
+var currentQuizId = "";
+var currentTopicId = "";
+var currentQuestions = [];
+var currentQIndex = 0;
+var answers = [];
+var timerInterval = null;
+var timeElapsed = 0;
+var timeLimit = 0;
+var quizReturnPage = "quizzes";
+
+var fcTopics = [];
+var fcCurrentTopic = "";
+var fcCards = [];
+var fcIndex = 0;
+
+// =================== STORAGE ===================
+function gst(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function sst(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function gstj(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function sstj(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+
+// Topic-level best scores storage key
+function topicScoreKey(id){return "tscore_"+id;}
+
+function saveTopicScore(id, pct){
+  var best = parseInt(gst(topicScoreKey(id))||"0");
+  if(pct > best) sst(topicScoreKey(id), pct);
+}
+
+function getTopicScore(id){
+  return parseInt(gst(topicScoreKey(id))||"0");
+}
+
+// =================== INIT ===================
+window.addEventListener("load", function(){
+  setTimeout(function(){
+    document.getElementById("splash").classList.add("out");
+    setTimeout(function(){
+      document.getElementById("splash").style.display = "none";
+      var saved = gst("quduri_user");
+      if(saved){
+        currentUser = saved;
+        document.getElementById("display-name").textContent = saved;
+        document.getElementById("home-greeting").textContent = "Assalamu Alaykum, " + saved.split(" ")[0];
+        document.getElementById("name-modal").style.display = "none";
+      } else {
+        document.getElementById("name-modal").style.display = "flex";
+        setTimeout(function(){document.getElementById("name-input").focus();},100);
+      }
+      buildAll();
+      wireAll();
+      updateHomeStats();
+      if(typeof feather !== "undefined") feather.replace();
+    }, 700);
+  }, 3600);
+});
+
+function buildAll(){
+  buildTopicList();
+  buildQuizList();
+  buildHomeTopicList();
+  buildFlashcards();
+}
+
+function saveName(){
+  var val = document.getElementById("name-input").value.trim();
+  if(!val) return;
+  currentUser = val;
+  sst("quduri_user", val);
+  document.getElementById("display-name").textContent = val;
+  document.getElementById("home-greeting").textContent = "Assalamu Alaykum, " + val.split(" ")[0];
+  document.getElementById("name-modal").style.display = "none";
+}
+
+// =================== PAGES ===================
+var NAV_PAGES = ["home","study","quizzes","flashcards","leaderboard","reels","qa"];
+
+function showPage(id, dir){
+  document.querySelectorAll(".page").forEach(function(p){
+    p.classList.remove("active","slide-left");
+  });
+  var el = document.getElementById("page-"+id);
+  if(!el) return;
+  el.classList.add("active");
+  if(dir === "left") el.classList.add("slide-left");
+  document.getElementById("content").scrollTop = 0;
+
+  // Update bottom nav
+  document.querySelectorAll(".nav-btn").forEach(function(b){
+    b.classList.toggle("active", b.dataset.page === id);
+  });
+  if(typeof feather !== "undefined") feather.replace();
+}
+
+// =================== WIRE BUTTONS ===================
+function wireAll(){
+  document.getElementById("name-btn").onclick = saveName;
+  document.getElementById("name-input").addEventListener("keydown",function(e){if(e.key==="Enter")saveName();});
+
+  // Bottom nav
+  document.querySelectorAll(".nav-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var pg = this.dataset.page;
+      if(pg === "leaderboard") renderLeaderboard();
+      if(pg === "reels") renderReels();
+      if(pg === "qa") initQA();
+      showPage(pg);
+    });
+  });
+
+  // Quiz nav
+  document.getElementById("aq-exit-btn").onclick = function(){
+    stopTimer();
+    showPage(quizReturnPage);
+  };
+  document.getElementById("aq-prev").onclick = prevQ;
+  document.getElementById("aq-next").onclick = nextQ;
+
+  // Results
+  document.getElementById("res-retry").onclick = function(){startQuiz(currentQuizId, quizReturnPage);};
+  document.getElementById("res-back").onclick  = function(){showPage(quizReturnPage);};
+
+  // Topic detail
+  document.getElementById("td-back-btn").onclick = function(){showPage("study");};
+  document.getElementById("td-study-btn").onclick = openStudy;
+  document.getElementById("td-practise-btn").onclick = openPractise;
+
+  // Reader back
+  document.getElementById("reader-back-btn").onclick = function(){showPage("topic-detail");};
+
+  // Flashcards
+  document.getElementById("fc-card").onclick = flipCard;
+  document.getElementById("fc-prev").onclick  = prevCard;
+  document.getElementById("fc-next").onclick  = nextCard;
+
+  // Leaderboard filter
+  document.getElementById("lb-select").addEventListener("change", renderLeaderboard);
+
+  // Exam / Mega quiz buttons
+  document.getElementById("qi-exam").onclick = function(){startQuiz("exam-priority","quizzes");};
+  document.getElementById("qi-mega").onclick = function(){startQuiz("mega","quizzes");};
+
+  // Ripple effect on touchstart
+  document.querySelectorAll(".glass-card,.topic-btn,.quiz-item,.td-action-btn,.topic-prog-item").forEach(function(el){
+    el.addEventListener("mousemove", function(e){
+      var r = el.getBoundingClientRect();
+      var x = ((e.clientX - r.left)/r.width*100).toFixed(1)+"%";
+      var y = ((e.clientY - r.top)/r.height*100).toFixed(1)+"%";
+      el.style.setProperty("--rx",x);
+      el.style.setProperty("--ry",y);
+    });
+  });
+
+  // Swipe navigation
+  initSwipe();
+}
+
+// =================== HOME STATS ===================
+function updateHomeStats(){
+  var lb = gstj("quduri_lb",[]);
+  var quizzesDone = lb.length;
+  var bestScore = 0;
+  lb.forEach(function(e){if(e.pct > bestScore) bestScore = e.pct;});
+
+  var mastered = 0;
+  QUIZ_TOPICS.forEach(function(id){
+    if(getTopicScore(id) >= 80) mastered++;
+  });
+
+  document.getElementById("stat-quizzes-done").textContent = quizzesDone;
+  document.getElementById("stat-best-score").textContent = lb.length ? bestScore+"%" : "—";
+  document.getElementById("stat-topics-mastered").textContent = mastered;
+
+  // Overall ring — average of all topic scores
+  var total = 0, count = 0;
+  QUIZ_TOPICS.forEach(function(id){
+    total += getTopicScore(id); count++;
+  });
+  var avg = count ? Math.round(total/count) : 0;
+  document.getElementById("overall-pct").textContent = avg+"%";
+  var circ = 188;
+  var offset = circ - (avg/100)*circ;
+  setTimeout(function(){
+    document.getElementById("overall-ring").style.strokeDashoffset = offset;
+  }, 300);
+}
+
+// =================== HOME TOPIC LIST ===================
+function buildHomeTopicList(){
+  var list = document.getElementById("home-topic-list");
+  var html = "";
+  TOPICS.forEach(function(t){
+    var pct = QUIZ_TOPICS.indexOf(t.id) >= 0 ? getTopicScore(t.id) : null;
+    var barColor = "good";
+    if(pct !== null && pct < 60) barColor = "warn";
+    if(pct !== null && pct < 40) barColor = "bad";
+    var barWidth = pct !== null ? pct : 0;
+    var metaText = pct !== null ? (pct > 0 ? pct+"% accuracy" : "Not attempted") : "Reading only";
+    html += '<div class="topic-prog-item glass-card" data-topicid="'+t.id+'">' +
+      '<div class="tpi-icon"><i data-feather="'+t.icon+'" style="color:'+t.color+'"></i></div>' +
+      '<div class="tpi-body">' +
+        '<div class="tpi-title">'+t.title+'</div>' +
+        '<div class="tpi-bar"><div class="tpi-bar-fill '+(pct!==null&&pct>=60?"good":pct!==null&&pct>=40?"warn":"")+'" style="width:'+barWidth+'%"></div></div>' +
+        '<div class="tpi-meta">'+metaText+'</div>' +
+      '</div>' +
+      '<div class="tpi-arrow"><i data-feather="chevron-right"></i></div>' +
+    '</div>';
+  });
+  list.innerHTML = html;
+  list.querySelectorAll(".topic-prog-item").forEach(function(el){
+    el.addEventListener("click", function(){openTopicDetail(this.dataset.topicid);});
+  });
+}
+
+// =================== STUDY TOPIC LIST ===================
+function buildTopicList(){
+  var list = document.getElementById("topic-list");
+  var html = "";
+  TOPICS.forEach(function(t){
+    var pct = QUIZ_TOPICS.indexOf(t.id) >= 0 ? getTopicScore(t.id) : null;
+    var barW = pct !== null ? pct : 0;
+    html += '<div class="topic-btn glass-card" data-topicid="'+t.id+'">' +
+      '<div class="tb-accent" style="background:'+t.color+'"></div>' +
+      '<div class="tb-body">' +
+        '<div class="tb-title">'+t.title+'</div>' +
+        '<div class="tb-sub">'+t.desc+'</div>' +
+        (pct !== null ? '<div class="tb-progress"><div class="tb-progress-fill" style="width:'+barW+'%;background:'+t.color+'"></div></div>' : '') +
+      '</div>' +
+      '<div class="tb-arrow"><i data-feather="chevron-right"></i></div>' +
+    '</div>';
+  });
+  list.innerHTML = html;
+  list.querySelectorAll(".topic-btn").forEach(function(el){
+    el.addEventListener("click", function(){openTopicDetail(this.dataset.topicid);});
+  });
+}
+
+function openTopicDetail(id){
+  currentTopicId = id;
+  var topic = TOPICS.find(function(t){return t.id===id;});
+  if(!topic) return;
+  document.getElementById("td-title").textContent = topic.title;
+
+  var qs = ALL_QUESTIONS[id] ? ALL_QUESTIONS[id].length : 0;
+  var pct = getTopicScore(id);
+
+  var infoHtml = '<div class="td-info-title">Topic Overview</div>';
+  infoHtml += '<div class="td-info-row"><div class="td-info-dot" style="background:'+topic.color+'"></div><div class="td-info-text">'+topic.desc+'</div></div>';
+  if(qs > 0){
+    infoHtml += '<div class="td-info-row"><div class="td-info-dot" style="background:var(--blue)"></div><div class="td-info-text">'+qs+' practice questions available</div></div>';
+    if(pct > 0){
+      infoHtml += '<div class="td-info-row"><div class="td-info-dot" style="background:'+(pct>=80?"var(--green)":pct>=60?"var(--yellow)":"var(--red)")+'"></div><div class="td-info-text">Your best score: '+pct+'%</div></div>';
+    }
+  }
+  document.getElementById("td-info").innerHTML = infoHtml;
+
+  // Show/hide practise button
+  var practiseBtn = document.getElementById("td-practise-btn");
+  if(qs > 0){
+    practiseBtn.style.display = "flex";
+    document.getElementById("td-practise-sub").textContent = qs+" questions · 1 min per question";
+  } else {
+    practiseBtn.style.display = "none";
+  }
+
+  showPage("topic-detail");
+}
+
+function openStudy(){
+  var topic = TOPICS.find(function(t){return t.id===currentTopicId;});
+  if(!topic) return;
+  var section = BOOK_SECTIONS.find(function(s){return s.id===topic.bookId;}) ||
+                BOOK_SECTIONS.find(function(s){return s.id===currentTopicId;});
+  if(!section){
+    // try partial match
+    section = BOOK_SECTIONS.find(function(s){
+      return currentTopicId.indexOf(s.id) >= 0 || s.id.indexOf(currentTopicId) >= 0;
+    });
+  }
+  if(!section){ alert("Reading material not found for this topic."); return; }
+
+  document.getElementById("reader-title").textContent = section.title;
+  document.getElementById("reader-arabic").textContent = section.arabic;
+  document.getElementById("reader-text").textContent = section.text;
+  showPage("reader");
+}
+
+function openPractise(){
+  quizReturnPage = "topic-detail";
+  startQuiz(currentTopicId, "topic-detail");
+}
+
+// =================== QUIZ LIST ===================
+function buildQuizList(){
+  var list = document.getElementById("quiz-topic-list");
+  var html = "";
+  QUIZ_TOPICS.forEach(function(id){
+    var topic = TOPICS.find(function(t){return t.id===id;});
+    if(!topic) return;
+    var qs = ALL_QUESTIONS[id] ? ALL_QUESTIONS[id].length : 0;
+    var pct = getTopicScore(id);
+    html += '<div class="quiz-item glass-card" data-qid="'+id+'">' +
+      '<div class="qi-accent" style="background:'+topic.color+';min-height:50px"></div>' +
+      '<div class="qi-icon"><i data-feather="'+topic.icon+'" style="color:'+topic.color+'"></i></div>' +
+      '<div class="qi-body">' +
+        '<div class="qi-title">'+topic.title+'</div>' +
+        '<div class="qi-meta">'+qs+' questions'+(pct>0?' · Best: '+pct+'%':'')+'</div>' +
+      '</div>' +
+      '<div class="qi-arrow"><i data-feather="chevron-right"></i></div>' +
+    '</div>';
+  });
+  list.innerHTML = html;
+  list.querySelectorAll(".quiz-item[data-qid]").forEach(function(el){
+    el.addEventListener("click", function(){
+      quizReturnPage = "quizzes";
+      startQuiz(this.dataset.qid, "quizzes");
+    });
+  });
+}
+
+// =================== QUIZ ENGINE ===================
+function shuffle(a){
+  var arr = a.slice();
+  for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}
+  return arr;
+}
+
+function getQs(id){
+  if(id==="exam-priority") return shuffle(EXAM_QUESTIONS.slice());
+  if(id==="mega") return shuffle(MEGA_QUESTIONS.slice());
+  return shuffle((ALL_QUESTIONS[id]||[]).slice());
+}
+
+function startQuiz(id, returnPage){
+  currentQuizId = id;
+  quizReturnPage = returnPage || "quizzes";
+  currentQuestions = getQs(id);
+  currentQIndex = 0;
+  answers = [];
+  for(var i=0;i<currentQuestions.length;i++) answers.push(null);
+  timeLimit = currentQuestions.length * 60;
+  timeElapsed = 0;
+
+  var topic = TOPICS.find(function(t){return t.id===id;});
+  var title = topic ? topic.title : (id==="exam-priority"?"Exam Priority":id==="mega"?"Mega Quiz":id);
+  document.getElementById("aq-title").textContent = title;
+  showPage("quiz");
+  renderQ();
+  startTimer();
+  if(typeof feather !== "undefined") feather.replace();
+}
+
+function renderQ(){
+  var q = currentQuestions[currentQIndex];
+  var total = currentQuestions.length;
+  document.getElementById("aq-counter").textContent = "Question "+(currentQIndex+1)+" of "+total;
+  document.getElementById("aq-prog").style.width = (currentQIndex/total*100)+"%";
+  document.getElementById("aq-question").textContent = q.q;
+
+  var ans = answers[currentQIndex];
+  var html = "";
+  for(var i=0;i<q.opts.length;i++){
+    var cls = "aq-opt";
+    if(ans !== null){
+      cls += " disabled";
+      if(i===q.ans) cls += " correct";
+      else if(i===ans) cls += " wrong";
+    }
+    html += '<div class="'+cls+'" data-i="'+i+'"><div class="aq-opt-letter">'+["A","B","C","D"][i]+'</div><span>'+q.opts[i]+'</span></div>';
+  }
+  document.getElementById("aq-opts").innerHTML = html;
+
+  if(ans === null){
+    document.getElementById("aq-opts").querySelectorAll(".aq-opt").forEach(function(el){
+      el.addEventListener("click",function(){selectAns(parseInt(this.dataset.i));});
+    });
+  }
+
+  var exp = document.getElementById("aq-exp");
+  if(ans !== null){
+    exp.classList.add("show");
+    exp.innerHTML = "<strong>"+(ans===q.ans?"Correct!":"Incorrect.")+"</strong> "+q.exp;
+  } else {
+    exp.classList.remove("show");
+    exp.innerHTML = "";
+  }
+
+  var nb = document.getElementById("aq-next");
+  nb.disabled = (ans === null);
+  nb.textContent = (currentQIndex===total-1) ? "Finish" : "Next";
+}
+
+function selectAns(i){
+  if(answers[currentQIndex] !== null) return;
+  answers[currentQIndex] = i;
+  renderQ();
+}
+
+function nextQ(){
+  if(currentQIndex < currentQuestions.length-1){currentQIndex++;renderQ();}
+  else finishQuiz();
+}
+function prevQ(){
+  if(currentQIndex > 0){currentQIndex--;renderQ();}
+}
+
+// =================== TIMER ===================
+function startTimer(){
+  stopTimer();
+  updateTimerDisplay();
+  timerInterval = setInterval(function(){
+    timeElapsed++;
+    updateTimerDisplay();
+    if(timeElapsed >= timeLimit){stopTimer();finishQuiz();}
+  },1000);
+}
+function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}}
+function updateTimerDisplay(){
+  var rem = Math.max(0,timeLimit-timeElapsed);
+  var m=Math.floor(rem/60),s=rem%60;
+  document.getElementById("aq-time").textContent = pad(m)+":"+pad(s);
+  document.getElementById("aq-timer").classList.toggle("warning", rem < 60);
+}
+function pad(n){return n<10?"0"+n:""+n;}
+function fmtTime(s){return Math.floor(s/60)+":"+pad(s%60);}
+
+// =================== RESULTS ===================
+function finishQuiz(){
+  stopTimer();
+  var correct = 0;
+  for(var i=0;i<currentQuestions.length;i++) if(answers[i]===currentQuestions[i].ans) correct++;
+  var total = currentQuestions.length;
+  var pct = Math.round(correct/total*100);
+  var wrong = answers.filter(function(a,i){return a!==null&&a!==currentQuestions[i].ans;}).length;
+
+  // Save leaderboard
+  var lb = gstj("quduri_lb",[]);
+  lb.push({name:currentUser,quizId:currentQuizId,score:correct,total:total,pct:pct,time:timeElapsed,date:Date.now()});
+  sstj("quduri_lb",lb);
+
+  // Save topic score
+  saveTopicScore(currentQuizId, pct);
+
+  document.getElementById("res-pct").textContent = pct+"%";
+  document.getElementById("res-frac").textContent = correct+"/"+total;
+  document.getElementById("res-correct").textContent = correct;
+  document.getElementById("res-wrong").textContent = wrong;
+  document.getElementById("res-time").textContent = fmtTime(timeElapsed);
+
+  var titles = ["Keep Revising!","Good Effort!","Well Done!","Excellent!","Outstanding!"];
+  document.getElementById("res-title").textContent = pct<40?titles[0]:pct<60?titles[1]:pct<75?titles[2]:pct<90?titles[3]:titles[4];
+  document.getElementById("res-sub").textContent = "You scored "+correct+" out of "+total+" in "+fmtTime(timeElapsed);
+
+  var circ=364, offset=circ-(pct/100)*circ;
+  setTimeout(function(){document.getElementById("res-ring").style.strokeDashoffset=offset;},100);
+  document.getElementById("res-ring").style.stroke = pct>=75?"var(--green)":pct>=50?"var(--yellow)":"var(--red)";
+
+  updateHomeStats();
+  buildHomeTopicList();
+  buildTopicList();
+  buildQuizList();
+  if(typeof feather !== "undefined") feather.replace();
+  showPage("results");
+}
+
+// =================== LEADERBOARD ===================
+function renderLeaderboard(){
+  var filter = document.getElementById("lb-select").value;
+  var data = gstj("quduri_lb",[]);
+  if(filter!=="all") data = data.filter(function(e){return e.quizId===filter;});
+  data.sort(function(a,b){return b.pct-a.pct||a.time-b.time;});
+
+  var wrap = document.getElementById("lb-rows");
+  var empty = document.getElementById("lb-empty");
+  if(!data.length){wrap.innerHTML="";empty.style.display="block";return;}
+  empty.style.display="none";
+
+  function qName(id){
+    if(id==="exam-priority") return "Exam Priority";
+    if(id==="mega") return "Mega Quiz";
+    var t=TOPICS.find(function(x){return x.id===id;});
+    return t?t.title:id;
+  }
+  var html="";
+  data.slice(0,20).forEach(function(e,i){
+    var r=i+1;
+    var rcls=r===1?"r1":r===2?"r2":r===3?"r3":"";
+    var medal=r===1?"1st":r===2?"2nd":r===3?"3rd":r;
+    html+='<div class="lb-row"><div class="lb-rank '+rcls+'">'+medal+'</div>'+
+      '<div class="lb-name">'+e.name+'</div>'+
+      '<div class="lb-score">'+e.score+'/'+e.total+' ('+e.pct+'%)</div>'+
+      '<div class="lb-time">'+fmtTime(e.time)+'</div></div>';
+  });
+  wrap.innerHTML=html;
+}
+
+// =================== FLASHCARDS ===================
+function buildFlashcards(){
+  var keys = Object.keys(FLASHCARDS);
+  var html="";
+  keys.forEach(function(k){
+    html+='<button class="fc-topic-btn" data-topic="'+k+'">'+k+'</button>';
+  });
+  document.getElementById("fc-topics").innerHTML=html;
+  document.getElementById("fc-topics").querySelectorAll(".fc-topic-btn").forEach(function(b){
+    b.addEventListener("click",function(){selectFCTopic(this.dataset.topic);});
+  });
+}
+
+function selectFCTopic(topic){
+  fcCurrentTopic=topic;
+  fcCards=FLASHCARDS[topic].slice();
+  for(var i=fcCards.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=fcCards[i];fcCards[i]=fcCards[j];fcCards[j]=t;}
+  fcIndex=0;
+  document.querySelectorAll(".fc-topic-btn").forEach(function(b){b.classList.toggle("active",b.dataset.topic===topic);});
+  showFCCard();
+}
+
+function showFCCard(){
+  if(!fcCards.length) return;
+  var c=fcCards[fcIndex];
+  document.getElementById("fc-card").classList.remove("flipped");
+  document.getElementById("fc-tag").textContent=fcCurrentTopic;
+  document.getElementById("fc-arabic").textContent=c.arabic||"";
+  document.getElementById("fc-q").textContent=c.q;
+  document.getElementById("fc-a").textContent=c.a;
+  document.getElementById("fc-counter").textContent=(fcIndex+1)+" / "+fcCards.length;
+}
+
+function flipCard(){document.getElementById("fc-card").classList.toggle("flipped");}
+function nextCard(){if(!fcCards.length)return;fcIndex=(fcIndex+1)%fcCards.length;showFCCard();}
+function prevCard(){if(!fcCards.length)return;fcIndex=(fcIndex-1+fcCards.length)%fcCards.length;showFCCard();}
+
+// =================== SWIPE ===================
+function initSwipe(){
+  var sx=0,sy=0;
+  var el=document.getElementById("content");
+  el.addEventListener("touchstart",function(e){sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY;},{passive:true});
+  el.addEventListener("touchend",function(e){
+    var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)<60||Math.abs(dy)>80) return;
+    if(document.getElementById("page-quiz").classList.contains("active")) return;
+    if(document.getElementById("page-reader").classList.contains("active")) return;
+    if(document.getElementById("page-topic-detail").classList.contains("active")) return;
+    var cur=-1;
+    for(var i=0;i<NAV_PAGES.length;i++){
+      if(document.getElementById("page-"+NAV_PAGES[i]).classList.contains("active")){cur=i;break;}
+    }
+    if(cur===-1) return;
+    if(dx<0&&cur<NAV_PAGES.length-1){showPage(NAV_PAGES[cur+1],"left");}
+    else if(dx>0&&cur>0){showPage(NAV_PAGES[cur-1]);}
+  },{passive:true});
+}
+
+
+// =================== REELS ===================
+var reelLikes = {};
+var reelSaves = {};
+try { reelLikes = JSON.parse(localStorage.getItem('quduriReelLikes') || '{}'); } catch(e){}
+try { reelSaves = JSON.parse(localStorage.getItem('quduriReelSaves') || '{}'); } catch(e){}
+var reelFilter = 'all';
+var lsActiveTab = 'likes';
+
+function getReelChapters(){
+  var seen={}, out=[];
+  REELS.forEach(function(r){ if(!seen[r.ch]){seen[r.ch]=1;out.push(r.ch);} });
+  return out;
+}
+
+function buildReelFilter(){
+  var bar = document.getElementById('reels-filter-bar');
+  if(!bar) return;
+  bar.innerHTML = '';
+  [{v:'all',l:'All'}].concat(getReelChapters().map(function(c){return{v:c,l:c};})).forEach(function(c){
+    var s = document.createElement('span');
+    s.className = 'rf-chip'+(c.v===reelFilter?' on':'');
+    s.textContent = c.l;
+    s.setAttribute('data-filter', c.v);
+    s.addEventListener('click', function(){ setReelFilter(this.getAttribute('data-filter')); });
+    bar.appendChild(s);
+  });
+}
+
+function setReelFilter(val){
+  reelFilter = val;
+  renderReels();
+}
+
+function renderReels(){
+  buildReelFilter();
+  var list = reelFilter==='all' ? REELS : REELS.filter(function(r){return r.ch===reelFilter;});
+  var snap = document.getElementById('reel-snap');
+  if(!snap) return;
+  snap.innerHTML = '';
+  snap.scrollTop = 0;
+
+  if(!list.length){
+    snap.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.3);font-family:Montserrat,sans-serif;font-size:13px;text-align:center;padding:20px;">No reels for this topic yet.</div>';
+    return;
+  }
+
+  var bgs = [
+    'radial-gradient(ellipse 110% 55% at 15% 8%, rgba(41,98,132,.55) 0%, transparent 55%)',
+    'radial-gradient(ellipse 110% 55% at 85% 8%, rgba(90,175,207,.38) 0%, transparent 55%)',
+    'radial-gradient(ellipse 110% 55% at 50% 5%, rgba(141,198,63,.22) 0%, transparent 55%)',
+    'radial-gradient(ellipse 110% 55% at 20% 8%, rgba(245,197,24,.18) 0%, transparent 55%)',
+    'radial-gradient(ellipse 110% 55% at 78% 8%, rgba(224,112,112,.22) 0%, transparent 55%)',
+  ];
+
+  list.forEach(function(reel, i){
+    var liked = !!reelLikes[reel.id];
+    var saved = !!reelSaves[reel.id];
+
+    var bodyHtml = (reel.body||'').split('\n').filter(Boolean).map(function(l){
+      return '<p>'+l.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')+'</p>';
+    }).join('');
+
+    // Snap target (full height of scroll area)
+    var item = document.createElement('div');
+    item.className = 'reel-snap-item';
+
+    // The visible card
+    var card = document.createElement('div');
+    card.className = 'reel-card';
+    card.setAttribute('data-reel-id', reel.id);
+
+    // BG accent
+    var bg = document.createElement('div');
+    bg.className = 'reel-card-bg';
+    bg.style.background = bgs[i % bgs.length];
+    card.appendChild(bg);
+
+    // Top row: tags
+    var top = document.createElement('div');
+    top.className = 'reel-card-top';
+    top.innerHTML = '<span class="reel-chapter-tag">'+reel.ch+'</span><span class="reel-topic-lbl">'+reel.topic+'</span>';
+    card.appendChild(top);
+
+    // Body: title + text
+    var body = document.createElement('div');
+    body.className = 'reel-card-body';
+    body.innerHTML = '<div class="reel-title">'+reel.title+'</div><div class="reel-body-text">'+bodyHtml+'</div>';
+    card.appendChild(body);
+
+    // Footer: like + save buttons inside the card
+    var footer = document.createElement('div');
+    footer.className = 'reel-card-footer';
+    footer.innerHTML =
+      '<button class="reel-footer-btn'+(liked?' liked':'')+'" id="rfbtn-like-'+reel.id+'" onclick="doReelLike('+reel.id+')">'+
+        '<svg viewBox="0 0 24 24" fill="'+(liked?'#ff4d75':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>'+
+        '<span id="rflbl-like-'+reel.id+'">'+(liked?'Liked':'Like')+'</span>'+
+      '</button>'+
+      '<button class="reel-footer-btn'+(saved?' saved':'')+'" id="rfbtn-save-'+reel.id+'" onclick="doReelSave('+reel.id+')">'+
+        '<svg viewBox="0 0 24 24" fill="'+(saved?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>'+
+        '<span id="rflbl-save-'+reel.id+'">'+(saved?'Saved':'Save')+'</span>'+
+      '</button>'+
+      '<span class="reel-hint">double-tap to like</span>';
+    card.appendChild(footer);
+
+    // Double-tap to like anywhere on card body (not footer)
+    var lastTap = 0;
+    card.addEventListener('touchend', function(e){
+      if(e.target.closest && e.target.closest('.reel-card-footer')) return;
+      var now = Date.now();
+      if(now - lastTap < 320){
+        doReelLike(reel.id);
+        spawnHeart(card);
+        e.preventDefault();
+      }
+      lastTap = now;
+    },{passive:false});
+
+    item.appendChild(card);
+    snap.appendChild(item);
+  });
+}
+
+function spawnHeart(card){
+  var h = document.createElement('div');
+  h.className = 'heart-pop';
+  h.textContent = '❤️';
+  card.appendChild(h);
+  setTimeout(function(){ h.parentNode && h.parentNode.removeChild(h); }, 700);
+}
+
+function doReelLike(id){
+  reelLikes[id] = !reelLikes[id];
+  try{localStorage.setItem('quduriReelLikes', JSON.stringify(reelLikes));}catch(e){}
+  var liked = !!reelLikes[id];
+  var btn = document.getElementById('rfbtn-like-'+id);
+  var lbl = document.getElementById('rflbl-like-'+id);
+  if(btn){
+    btn.className = 'reel-footer-btn'+(liked?' liked':'');
+    var svg = btn.querySelector('svg');
+    if(svg) svg.setAttribute('fill', liked?'#ff4d75':'none');
+    btn.style.animation='likeAnim .35s ease'; setTimeout(function(){btn.style.animation='';},350);
+  }
+  if(lbl) lbl.textContent = liked?'Liked':'Like';
+}
+
+function doReelSave(id){
+  reelSaves[id] = !reelSaves[id];
+  try{localStorage.setItem('quduriReelSaves', JSON.stringify(reelSaves));}catch(e){}
+  var saved = !!reelSaves[id];
+  var btn = document.getElementById('rfbtn-save-'+id);
+  var lbl = document.getElementById('rflbl-save-'+id);
+  if(btn){
+    btn.className = 'reel-footer-btn'+(saved?' saved':'');
+    var svg = btn.querySelector('svg');
+    if(svg) svg.setAttribute('fill', saved?'currentColor':'none');
+    btn.style.animation='likeAnim .35s ease'; setTimeout(function(){btn.style.animation='';},350);
+  }
+  if(lbl) lbl.textContent = saved?'Saved':'Save';
+}
+
+// ── LIKES & SAVES MODAL ──────────────────────────────────────────────────────
+function openLSModal(){
+  lsActiveTab='likes';
+  document.getElementById('ls-tab-likes').className='ls-tab on';
+  document.getElementById('ls-tab-saves').className='ls-tab';
+  renderLSBody();
+  document.getElementById('ls-modal').classList.add('open');
+}
+function closeLSModal(){
+  document.getElementById('ls-modal').classList.remove('open');
+}
+function switchLSTab(tab){
+  lsActiveTab=tab;
+  document.getElementById('ls-tab-likes').className='ls-tab'+(tab==='likes'?' on':'');
+  document.getElementById('ls-tab-saves').className='ls-tab'+(tab==='saves'?' on':'');
+  renderLSBody();
+}
+function renderLSBody(){
+  var body=document.getElementById('ls-body'); if(!body) return;
+  var store=lsActiveTab==='likes'?reelLikes:reelSaves;
+  var items=REELS.filter(function(r){return !!store[r.id];});
+  if(!items.length){
+    body.innerHTML='<div class="ls-empty">'+(lsActiveTab==='likes'?'No liked reels yet.<br>Double-tap a reel to like it.':'No saved reels yet.<br>Press Save on any reel.')+'</div>';
+    return;
+  }
+  body.innerHTML='';
+  items.forEach(function(r){
+    var d=document.createElement('div');
+    d.className='ls-reel-item';
+    d.innerHTML='<div class="ls-reel-ch">'+r.ch+'</div><div class="ls-reel-title">'+r.title+'</div>';
+    d.addEventListener('click',function(){
+      closeLSModal();
+      setReelFilter('all');
+      document.querySelector('.nav-btn[data-page="reels"]').click();
+      setTimeout(function(){
+        var snap=document.getElementById('reel-snap'); if(!snap) return;
+        var items=snap.querySelectorAll('.reel-snap-item');
+        var slides=snap.querySelectorAll('.reel-card');
+        for(var i=0;i<slides.length;i++){
+          if(parseInt(slides[i].getAttribute('data-reel-id'))===r.id){
+            snap.scrollTo({top:items[i].offsetTop,behavior:'smooth'}); break;
+          }
+        }
+      },250);
+    });
+    body.appendChild(d);
+  });
+}
+document.addEventListener('click',function(e){
+  var m=document.getElementById('ls-modal');
+  if(m&&e.target===m) closeLSModal();
+});
+
+// =================== QA ===================
+function qaSearch(){
+  var q = (document.getElementById('qa-input').value || '').toLowerCase().trim();
+  if(!q){ renderQAResults(QA_DATA.slice(0,5)); return; }
+  var hits = QA_DATA.filter(function(item){
+    return item.q.toLowerCase().indexOf(q) !== -1 ||
+           item.a.toLowerCase().indexOf(q) !== -1 ||
+           item.chapter.toLowerCase().indexOf(q) !== -1;
+  });
+  renderQAResults(hits.slice(0, 10));
+}
+
+function qaQuick(el, word){
+  document.getElementById('qa-input').value = word;
+  qaSearch();
+}
+
+function renderQAResults(items){
+  var el = document.getElementById('qa-results');
+  if(!el) return;
+  if(items.length === 0){
+    el.innerHTML = '<div class="qa-empty"><div class="qa-empty-icon">🔍</div>No results found</div>';
+    return;
+  }
+  el.innerHTML = items.map(function(item){
+    return '<div class="qa-card">' +
+      '<div><span class="qa-card-tag">'+item.chapter+'</span></div>' +
+      '<div class="qa-card-q">'+item.q+'</div>' +
+      '<div class="qa-card-a">'+item.a+'</div>' +
+    '</div>';
+  }).join('');
+}
+
+function initQA(){
+  renderQAResults(QA_DATA.slice(0, 5));
+  var input = document.getElementById('qa-input');
+  if(input) input.addEventListener('keydown', function(e){ if(e.key==='Enter') qaSearch(); });
+}
+
+</script>
+</body>
+</html>
